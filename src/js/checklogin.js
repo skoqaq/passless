@@ -1,7 +1,7 @@
-import sjcl from 'sjcl'
+import {decry} from './cry'
 const checklogin = async (req, info) => {
     try {
-        const de = JSON.parse(sjcl.decrypt(KEY, atob(getCookie(req, "key"))))
+        const de = JSON.parse(decry(getCookie(req, "key")))
         for (var i in de["info"]) {
             if (de["info"][i] !== info[i]) { return false }
         }
