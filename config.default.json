@@ -1,6 +1,5 @@
 {
     "COLOR":"#FFC107",
-    "RECAPTCHA":"人机验证密钥",
     "ACCOUNTID":0,
     "ACCOUNT":{
         "0":{
@@ -10,10 +9,5 @@
             "TOTP":false,
             "TOTP_SERCET":"两步验证密钥"
         }
-    },
-    "LANG":{
-        "COPYPASSWORD":"复制密码",
-        "COPYTOTP":"复制二步验证码",
-        "ADD":"加一个账户"
     }
 }
