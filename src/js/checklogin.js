@@ -1,11 +1,15 @@
-import {decry} from './cry'
+import { decry } from './cry'
 const checklogin = async (req, info) => {
     try {
         const de = JSON.parse(decry(getCookie(req, "key")))
         for (var i in de["info"]) {
-            if (de["info"][i] !== info[i]) { return false }
+            if (de["info"][i] !== info[i]) { return false ;}
+
         }
-        return true
+        if (de["date"] <= (new Date()).valueOf() + 60 * 60 * 1000 && de["date"] >= (new Date()).valueOf() - 60 * 60 * 1000) {
+            return true
+        }
+        return false
     } catch (p) { return false }
 }
 

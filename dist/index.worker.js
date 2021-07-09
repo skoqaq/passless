@@ -2,13 +2,13 @@
 /******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
 
-/***/ 217:
+/***/ 985:
 /***/ ((__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) => {
 
 
-;// CONCATENATED MODULE: ./node_modules/_html-loader@2.1.2@html-loader/dist/cjs.js!./src/html/login.html
+;// CONCATENATED MODULE: ./node_modules/html-loader/dist/cjs.js!./src/html/login.html
 // Module
-var code = "<!doctype html> <html lang=\"zh\"> <head> <meta charset=\"UTF-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <title>No Password</title> <style>*,:after,:before{box-sizing:border-box}html{position:relative;background:::COLOR::;font-family:Roboto,sans-serif}.thumbur{width:150px;height:150px;position:relative;background-color:#efefef;background-image:url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuMCIgeTE9IjAuNSIgeDI9IjEuMCIgeTI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2VmZWZlZiIvPjxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjZWZlZmVmIi8+PHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNlMWUxZTEiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMWUxZTEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyYWQpIiAvPjwvc3ZnPiA=);background-size:100%;background-image:-webkit-gradient(linear,0 50%,100% 50%,color-stop(0,#efefef),color-stop(50%,#efefef),color-stop(50%,#e1e1e1),color-stop(100%,#e1e1e1));background-image:-webkit-linear-gradient(left,#efefef 0,#efefef 50%,#e1e1e1 50%,#e1e1e1 100%);background-image:linear-gradient(to right,#efefef 0,#efefef 50%,#e1e1e1 50%,#e1e1e1 100%);margin:auto;border-radius:100%}.thumbur:before{content:'';position:absolute;width:6px;height:12px;background-color:#efefef;left:50%;bottom:50px;z-index:5;-ms-transform:translateX(-50%);-webkit-transform:translateX(-50%);transform:translateX(-50%);border-bottom-left-radius:2px;border-bottom-right-radius:2px}.icon-lock{position:relative;width:80px;height:60px;background:#ffa000;margin:auto;-ms-transform:translateY(60px);-webkit-transform:translateY(60px);transform:translateY(60px);border-radius:8px;box-shadow:0 0 2px #f57c00 inset}.icon-lock:after{content:'';position:absolute;width:50px;height:35px;border:9px solid #f57c00;border-bottom:none;bottom:100%;left:50%;-ms-transform:translateX(-50%);-webkit-transform:translateX(-50%);transform:translateX(-50%);border-top-left-radius:50px;border-top-right-radius:50px}.icon-lock:before{content:'';position:absolute;width:12px;height:12px;background-color:#efefef;left:50%;top:20px;-ms-transform:translateX(-50%);-webkit-transform:translateX(-50%);transform:translateX(-50%);border-radius:100%}.panel-lite{margin:20px auto;max-width:360px;background:#fff;padding:45px 20px;border-radius:4px;box-shadow:2px 2px 5px rgba(0,0,0,.2);position:relative}.panel-lite h4{font-weight:400;font-size:24px;text-align:center;color:::COLOR::;margin:15px auto}.panel-lite a{display:inline-block;margin-top:25px;text-decoration:none;color:::COLOR::;font-size:14px}.form-group{position:relative;font-size:15px;color:#666}.form-group+.form-group{margin-top:30px}.form-group .form-label{position:absolute;z-index:1;left:0;top:5px;-webkit-transition:.3s;transition:.3s}.form-group .form-control{width:100%;position:relative;z-index:3;height:35px;background:0 0;border:none;padding:5px 0;-webkit-transition:.3s;transition:.3s;border-bottom:1px solid #777}.form-group .form-control:invalid{outline:0}.form-group .form-control:focus,.form-group .form-control:valid{outline:0;color:::COLOR::;box-shadow:0 1px::COLOR::;border-color:::COLOR::}.form-group .form-control:focus+.form-label,.form-group .form-control:valid+.form-label{font-size:12px;-ms-transform:translateY(-15px);-webkit-transform:translateY(-15px);transform:translateY(-15px)}.floating-btn{background:::COLOR::;width:60px;height:60px;border-radius:50%;color:#fff;font-size:32px;border:none;position:absolute;margin:auto;-webkit-transition:.3s;transition:.3s;box-shadow:1px 0 0 rgba(0,0,0,.3) inset;margin:auto;right:-30px;bottom:90px;cursor:pointer}.floating-btn:hover{box-shadow:0 0 0 rgba(0,0,0,.3) inset,0 3px 6px rgba(0,0,0,.16),0 5px 11px rgba(0,0,0,.23)}.floating-btn:hover .icon-arrow{-ms-transform:rotate(45deg) scale(1.2);-webkit-transform:rotate(45deg) scale(1.2);transform:rotate(45deg) scale(1.2)}.floating-btn:active,.floating-btn:focus{outline:0}.icon-arrow{position:relative;width:13px;height:13px;border-right:3px solid #fff;border-top:3px solid #fff;display:block;-ms-transform:rotate(45deg);-webkit-transform:rotate(45deg);transform:rotate(45deg);margin:auto;-webkit-transition:.3s;transition:.3s}.icon-arrow:after{content:'';position:absolute;width:18px;height:3px;background:#fff;left:-5px;top:5px;-ms-transform:rotate(-45deg);-webkit-transform:rotate(-45deg);transform:rotate(-45deg)}</style> </head> <body> <div class=\"panel-lite\" id=\"p\"> <div class=\"thumbur\"> <div class=\"icon-lock\"></div> </div> <h4>用户登录</h4> <div class=\"form-group\"> <input required=\"required\" class=\"form-control\" id=\"username\"/> <label class=\"form-label\">用户名 </label> </div> <div class=\"form-group\"> <input type=\"password\" required=\"required\" class=\"form-control\" id=\"password\"/> <label class=\"form-label\">密　码</label> </div> <button class=\"floating-btn\" id=\"login\"><i class=\"icon-arrow\"></i></button> </div> <script>document.getElementById(\"login\").addEventListener(\"click\",async()=>{const e=document.getElementById(\"username\").value,n=document.getElementById(\"password\").value;document.getElementById(\"p\").innerHTML=\"<h4>正在与后端联系中</h4>\";const t=await(await fetch(`/check?username=${e}&password=${n}`)).json();t.success?(document.getElementById(\"p\").innerHTML=\"<h4>登陆成功，正在跳转！</h4>\",document.cookie=\"key=\"+t.key,document.location.pathname=\"dash\"):document.getElementById(\"p\").innerHTML=\"<h4>登陆失败！</h4>\"})</script> </body> </html>";
+var code = "<!doctype html> <html lang=\"zh\"> <head> <meta charset=\"UTF-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <title>No Password</title> <style>*,:after,:before{box-sizing:border-box}html{position:relative;background:::COLOR::;font-family:Roboto,sans-serif}.thumbur{width:150px;height:150px;position:relative;background-color:#efefef;background-image:url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuMCIgeTE9IjAuNSIgeDI9IjEuMCIgeTI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2VmZWZlZiIvPjxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjZWZlZmVmIi8+PHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNlMWUxZTEiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMWUxZTEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyYWQpIiAvPjwvc3ZnPiA=);background-size:100%;background-image:-webkit-gradient(linear,0 50%,100% 50%,color-stop(0,#efefef),color-stop(50%,#efefef),color-stop(50%,#e1e1e1),color-stop(100%,#e1e1e1));background-image:-webkit-linear-gradient(left,#efefef 0,#efefef 50%,#e1e1e1 50%,#e1e1e1 100%);background-image:linear-gradient(to right,#efefef 0,#efefef 50%,#e1e1e1 50%,#e1e1e1 100%);margin:auto;border-radius:100%}.thumbur:before{content:'';position:absolute;width:6px;height:12px;background-color:#efefef;left:50%;bottom:50px;z-index:5;-ms-transform:translateX(-50%);-webkit-transform:translateX(-50%);transform:translateX(-50%);border-bottom-left-radius:2px;border-bottom-right-radius:2px}.icon-lock{position:relative;width:80px;height:60px;background:#ffa000;margin:auto;-ms-transform:translateY(60px);-webkit-transform:translateY(60px);transform:translateY(60px);border-radius:8px;box-shadow:0 0 2px #f57c00 inset}.icon-lock:after{content:'';position:absolute;width:50px;height:35px;border:9px solid #f57c00;border-bottom:none;bottom:100%;left:50%;-ms-transform:translateX(-50%);-webkit-transform:translateX(-50%);transform:translateX(-50%);border-top-left-radius:50px;border-top-right-radius:50px}.icon-lock:before{content:'';position:absolute;width:12px;height:12px;background-color:#efefef;left:50%;top:20px;-ms-transform:translateX(-50%);-webkit-transform:translateX(-50%);transform:translateX(-50%);border-radius:100%}.panel-lite{margin:20px auto;max-width:360px;background:#fff;padding:45px 20px;border-radius:4px;box-shadow:2px 2px 5px rgba(0,0,0,.2);position:relative}.panel-lite h4{font-weight:400;font-size:24px;text-align:center;color:::COLOR::;margin:15px auto}.panel-lite a{display:inline-block;margin-top:25px;text-decoration:none;color:::COLOR::;font-size:14px}.form-group{position:relative;font-size:15px;color:#666}.form-group+.form-group{margin-top:30px}.form-group .form-label{position:absolute;z-index:1;left:0;top:5px;-webkit-transition:.3s;transition:.3s}.form-group .form-control{width:100%;position:relative;z-index:3;height:35px;background:0 0;border:none;padding:5px 0;-webkit-transition:.3s;transition:.3s;border-bottom:1px solid #777}.form-group .form-control:invalid{outline:0}.form-group .form-control:focus,.form-group .form-control:valid{outline:0;color:::COLOR::;box-shadow:0 1px::COLOR::;border-color:::COLOR::}.form-group .form-control:focus+.form-label,.form-group .form-control:valid+.form-label{font-size:12px;-ms-transform:translateY(-15px);-webkit-transform:translateY(-15px);transform:translateY(-15px)}.floating-btn{background:::COLOR::;width:60px;height:60px;border-radius:50%;color:#fff;font-size:32px;border:none;position:absolute;margin:auto;-webkit-transition:.3s;transition:.3s;box-shadow:1px 0 0 rgba(0,0,0,.3) inset;margin:auto;right:-30px;bottom:90px;cursor:pointer}.floating-btn:hover{box-shadow:0 0 0 rgba(0,0,0,.3) inset,0 3px 6px rgba(0,0,0,.16),0 5px 11px rgba(0,0,0,.23)}.floating-btn:hover .icon-arrow{-ms-transform:rotate(45deg) scale(1.2);-webkit-transform:rotate(45deg) scale(1.2);transform:rotate(45deg) scale(1.2)}.floating-btn:active,.floating-btn:focus{outline:0}.icon-arrow{position:relative;width:13px;height:13px;border-right:3px solid #fff;border-top:3px solid #fff;display:block;-ms-transform:rotate(45deg);-webkit-transform:rotate(45deg);transform:rotate(45deg);margin:auto;-webkit-transition:.3s;transition:.3s}.icon-arrow:after{content:'';position:absolute;width:18px;height:3px;background:#fff;left:-5px;top:5px;-ms-transform:rotate(-45deg);-webkit-transform:rotate(-45deg);transform:rotate(-45deg)}</style> </head> <body> <div class=\"panel-lite\" id=\"p\"> <div class=\"thumbur\"> <div class=\"icon-lock\"></div> </div> <h4>用户登录</h4> <div class=\"form-group\"> <input required=\"required\" class=\"form-control\" id=\"username\"/> <label class=\"form-label\">用户名 </label> </div> <div class=\"form-group\"> <input type=\"password\" required=\"required\" class=\"form-control\" id=\"password\"/> <label class=\"form-label\">密　码</label> </div> <button class=\"floating-btn\" id=\"login\"><i class=\"icon-arrow\"></i></button> </div> <script src=\"https://recaptcha.net/recaptcha/api.js?render=6Lc6tp8aAAAAAO7y-YkhZQ3eYYt8FZnBi873CTGD\"></script> <script>document.getElementById(\"login\").addEventListener(\"click\",async()=>{const e=document.getElementById(\"username\").value,n=document.getElementById(\"password\").value;document.getElementById(\"p\").innerHTML=\"<h4>正在人机验证中...</h4>\",grecaptcha.ready(()=>{grecaptcha.execute(\"6Lc6tp8aAAAAAO7y-YkhZQ3eYYt8FZnBi873CTGD\",{action:\"pass\"}).then(async t=>{document.getElementById(\"p\").innerHTML=\"<h4>正在与后端通讯中...</h4>\";const c=await(await fetch(`/check?username=${e}&password=${n}&recap=${t}`)).json();c.success?(document.getElementById(\"p\").innerHTML=\"<h4>登陆成功，正在跳转！</h4>\",document.cookie=\"key=\"+c.key,document.location.href=`${document.location.origin}/dash?${(new Date).valueOf()}`):document.getElementById(\"p\").innerHTML=\"<h4>登陆失败！</h4>\"})})})</script> </body> </html>";
 // Exports
 /* harmony default export */ const login = (code);
 ;// CONCATENATED MODULE: ./src/js/ran.js
@@ -22,23 +22,21 @@ function ranN(minNum, maxNum) {
     return parseInt(Math.random() * (maxNum - minNum + 1) + minNum, 10)
 }
 ;// CONCATENATED MODULE: ./src/js/recaptcha.js
-/*const recaptcha = async (secret, code, action, low) => {
+const recaptcha = async (secret, code, action, low) => {
     const n = await (await fetch(`https://www.recaptcha.net/recaptcha/api/siteverify?secret=${secret}&response=${code}`)).json()
     if (n.success && n.score >= low && n.action == action) {
         return true
     } else {
         return false
     }
-}*/
-const recaptcha = async()=>{return true}
-//暂时不写
+}
 /* harmony default export */ const js_recaptcha = (recaptcha);
 ;// CONCATENATED MODULE: ./package.json
-const package_namespaceObject = {};
+const package_namespaceObject = {"i8":"0.0.1"};
 ;// CONCATENATED MODULE: ./config.default.json
-const config_default_namespaceObject = JSON.parse('{"COLOR":"#FFC107","RECAPTCHA":"人机验证密钥","ACCOUNTID":0,"ACCOUNT":{"0":{"NAME":"默认账户【描述】","USERNAME":"用户名","PASSWORD":"加密密码","TOTP":false,"TOTP_SERCET":"两步验证密钥"}},"LANG":{"COPYPASSWORD":"复制密码","COPYTOTP":"复制二步验证码","ADD":"加一个账户"}}');
-// EXTERNAL MODULE: ./node_modules/_sjcl@1.0.8@sjcl/sjcl.js
-var sjcl = __webpack_require__(454);
+const config_default_namespaceObject = JSON.parse('{"COLOR":"#FFC107","ACCOUNTID":0,"ACCOUNT":{"0":{"NAME":"默认账户【描述】","USERNAME":"用户名","PASSWORD":"加密密码","TOTP":false,"TOTP_SERCET":"两步验证密钥"}}}');
+// EXTERNAL MODULE: ./node_modules/sjcl/sjcl.js
+var sjcl = __webpack_require__(757);
 var sjcl_default = /*#__PURE__*/__webpack_require__.n(sjcl);
 ;// CONCATENATED MODULE: ./src/js/cry.js
 
@@ -55,9 +53,13 @@ const checklogin = async (req, info) => {
     try {
         const de = JSON.parse(decry(getCookie(req, "key")))
         for (var i in de["info"]) {
-            if (de["info"][i] !== info[i]) { return false }
+            if (de["info"][i] !== info[i]) { return false ;}
+
         }
-        return true
+        if (de["date"] <= (new Date()).valueOf() + 60 * 60 * 1000 && de["date"] >= (new Date()).valueOf() - 60 * 60 * 1000) {
+            return true
+        }
+        return false
     } catch (p) { return false }
 }
 
@@ -79,22 +81,22 @@ function getCookie(request, name) {
 }
 
 /* harmony default export */ const js_checklogin = (checklogin);
-;// CONCATENATED MODULE: ./node_modules/_html-loader@2.1.2@html-loader/dist/cjs.js!./src/html/dash.html
+;// CONCATENATED MODULE: ./node_modules/html-loader/dist/cjs.js!./src/html/dash.html
 // Module
-var dash_code = "<!doctype html> <html> <head> <title>PasswordLess Dashboard</title> <meta charset=\"UTF-8\"/> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/> <link href=\"https://cdn.jsdelivr.net/npm/tailwindcss@^2/dist/tailwind.min.css\" rel=\"stylesheet\"> </head> <body> ::BODY:: </body> <script>window.ADD=()=>{alert(\"ADD\")},window.GETPASSWORD=w=>{alert(\"PASS\")},window.GETTOTP=w=>{alert(\"TOTP\")},window.DELETE=w=>{alert(\"DELETE\")}</script> </html>";
+var dash_code = "<!doctype html> <html> <head> <title>PasswordLess Dashboard</title> <meta charset=\"UTF-8\"/> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/> <link href=\"https://cdn.jsdelivr.net/npm/tailwindcss@^2/dist/tailwind.min.css\" rel=\"stylesheet\"> <style>img{display:unset}</style> </head> <body> ::BODY:: <input id=\"copy\" style=\"width:1px;height:1px\"> </body> <script src=\"https://cdn.jsdelivr.net/npm/sweetalert/dist/sweetalert.min.js\"></script> <script>window.sw=()=>{cw(),swal({title:\"\\n与后端通信中...\",icon:\"https://cdn.jsdelivr.net/gh/HexoPlusPlus/CDN@db63c79/loading.gif\",text:\"\",button:!1,closeModal:!1})},window.cw=()=>{try{swal.close()}catch(e){}},window.copy=e=>{var t=document.getElementById(\"copy\");t.value=e,t.select(),t.setSelectionRange(0,99999),document.execCommand(\"copy\")},window.ADD=async()=>{cw();const e=()=>{swal(\"已退出添加程序\",\"\",\"error\")};swal({content:{element:\"input\",attributes:{placeholder:\"账户\",type:\"text\"}}}).then(async t=>{null!==t&&\"\"!==t?swal({content:{element:\"input\",attributes:{placeholder:\"密码\",type:\"password\"}}}).then(async s=>{null!==s&&\"\"!==s?swal({content:{element:\"input\",attributes:{placeholder:\"描述\",type:\"text\"}}}).then(async c=>{null!==s?swal({content:{element:\"input\",attributes:{placeholder:\"二步验证，留空则不开启\",type:\"text\"}}}).then(async n=>{if(null!==n){let e={USERNAME:t,NAME:c,PASSWORD:s,TOTP:\"\"!==n};e.TOTP&&(e.TOTP_SERCET=n);const a=await(await fetch(\"/add\",{body:JSON.stringify(e),method:\"post\"})).json();a.success?swal(\"添加成功！\",\"\",\"success\").then(()=>{window.location.reload()}):swal(\"添加失败！\",a.msg,\"error\")}else e()}):e()}):e()}):e()})},window.GETPASSWORD=async e=>{sw();const t=await(await fetch(\"/getpass?id=\"+e)).json();t.success?(swal(\"密码已复制\",`ID为${e}的账户密码已复制到你的剪贴板`,\"success\"),window.copy(t.code)):swal(\"密码未复制！\",t.code,\"error\")},window.GETTOTP=async e=>{sw();const t=await(await fetch(`/getpass?id=${e}&type=TOTP`)).json();t.success?(swal(\"TOTP码已复制\",`ID为${e}的TOTP码已复制到你的剪贴板`,\"success\"),window.copy(t.code)):swal(\"TOTP码未复制！\",t.code,\"error\")},window.DELETE=async e=>{sw();(await(await fetch(\"/delete?id=\"+e)).json()).success?swal(\"删除成功\",`ID为${e}的账户已删除`,\"success\"):swal(\"删除失败\",`ID为${e}的账户未删除`,\"error\")}</script> </html>";
 // Exports
 /* harmony default export */ const dash = (dash_code);
-;// CONCATENATED MODULE: ./node_modules/_html-loader@2.1.2@html-loader/dist/cjs.js!./src/html/dash/add.html
+;// CONCATENATED MODULE: ./node_modules/html-loader/dist/cjs.js!./src/html/dash/add.html
 // Module
-var add_code = "<div style=\"max-width:100%\" id=\"ADD_CARD\" onclick=\"ADD()\"> <div class=\"relative col-start-2 col-end-3 lg:col-end-3 row-start-2 row-end-3 lg:row-start-3 lg:row-end-4 self-center pl-8 sm:px-6 md:px-8 pt-6 md:pt-8 lg:px-0 lg:pt-0\"> <div class=\"relative z-10 lg:m-8\"> <div class=\"relative shadow-lg flex leading-none\" style=\"border-radius:2.08333% 2.08333% 0 0/4.6875% 4.6875% 0 0;transform-origin:50% 50% 0\"> <div class=\"bg-white overflow-hidden flex w-full\" style=\"border-radius:2.08333% 2.08333% 0 0/4.6875% 4.6875% 0 0;transform-origin:50% 50% 0\"> <div class=\"self-start flex-auto flex flex-wrap items-baseline p-9\"> <div class=\"flex-none w-full grid text-center\"> <div class=\"relative w-full\"> <p class=\"inline-flex align-top text-sm\" style=\"opacity:1;transform-origin:50% 50% 0\">::ADD::</p> </div> </div> </div> </div> </div> </div> </div> </div>";
+var add_code = "<div style=\"max-width:100%\" id=\"ADD_CARD\" onclick=\"ADD()\"> <div class=\"relative col-start-2 col-end-3 lg:col-end-3 row-start-2 row-end-3 lg:row-start-3 lg:row-end-4 self-center pl-8 sm:px-6 md:px-8 pt-6 md:pt-8 lg:px-0 lg:pt-0\"> <div class=\"relative z-10 lg:m-8\"> <div class=\"relative shadow-lg flex leading-none\" style=\"border-radius:2.08333% 2.08333% 0 0/4.6875% 4.6875% 0 0;transform-origin:50% 50% 0\"> <div class=\"bg-white overflow-hidden flex w-full\" style=\"border-radius:2.08333% 2.08333% 0 0/4.6875% 4.6875% 0 0;transform-origin:50% 50% 0\"> <div class=\"self-start flex-auto flex flex-wrap items-baseline p-9\"> <div class=\"flex-none w-full grid text-center\"> <div class=\"relative w-full\"> <p class=\"inline-flex align-top text-sm\" style=\"opacity:1;transform-origin:50% 50% 0\">加一个新账户</p> </div> </div> </div> </div> </div> </div> </div> </div>";
 // Exports
 /* harmony default export */ const add = (add_code);
-;// CONCATENATED MODULE: ./node_modules/_html-loader@2.1.2@html-loader/dist/cjs.js!./src/html/dash/card.html
+;// CONCATENATED MODULE: ./node_modules/html-loader/dist/cjs.js!./src/html/dash/card.html
 // Module
-var card_code = "<div style=\"max-width:100%\" id=\"::ID::_CARD\"> <div class=\"relative col-start-2 col-end-3 lg:col-end-3 row-start-2 row-end-3 lg:row-start-3 lg:row-end-4 self-center pl-8 sm:px-6 md:px-8 pt-6 md:pt-8 lg:px-0 lg:pt-0\"> <div class=\"relative z-10 lg:m-8\"> <div class=\"relative shadow-lg flex leading-none\" style=\"border-radius:2.08333% 2.08333% 0 0/4.6875% 4.6875% 0 0;transform-origin:50% 50% 0\"> <div class=\"bg-white overflow-hidden flex w-full\" style=\"border-radius:2.08333% 2.08333% 0 0/4.6875% 4.6875% 0 0;transform-origin:50% 50% 0\"> <div class=\"relative z-10 flex-none bg-lime-300 border border-lime-200\" style=\"width:192px;height:256px;top:0;left:0;transform-origin:50% 50% 0;border-radius:0;margin-left:-192px\"> </div> <div class=\"self-start flex-auto flex flex-wrap items-baseline p-6\"> <div class=\"w-full relative flex flex-wrap items-baseline -mt-6 pt-6 pb-4\"> <div class=\"absolute -top-96 bottom-0 -left-96 -right-96 bg-black\" style=\"opacity:0;transform-origin:50% 50% 0\"></div> <div class=\"relative flex-auto\"> <h2 class=\"inline-flex text-black text-xl font-semibold\" style=\"opacity:1;transform-origin:50% 50% 0\">::USERNAME::</h2> </div> <div class=\"relative flex-auto flex-none w-full mt-2\"> <div class=\"inline-flex text-sm font-medium text-gray-500\" style=\"opacity:1;transform-origin:50% 50% 0\">::NAME::</div> </div> </div> <div class=\"flex-none w-full grid gap-3 text-center\" style=\"grid-template-columns:1fr 1fr auto\"> <div class=\"relative\"> <div class=\"absolute bg-black inset-px\" style=\"transform-origin:50% 50% 0;border-radius:4.44444%/16.6667%\"> </div> <div class=\"relative text-sm border cursor-pointer\" id=\"::ID::_COPYPASSWORD\" onclick=\"GETPASSWORD(::ID::)\" style=\"height:38px;background-color:#000;border-color:#000;transform-origin:50% 50% 0;border-radius:.37956%/15.7895%\"> <span class=\"absolute inset-0 flex items-center justify-center text-white font-medium\" style=\"opacity:1\"><span style=\"transform-origin:50% 50% 0\">::COPYPASSWORD::</span></span> </div> </div> <div class=\"relative\" style=\"\"> <div class=\"absolute bg-black inset-px\" style=\"transform-origin:50% 50% 0;border-radius:4.44444%/16.6667%\"> </div> <div class=\"relative text-sm border cursor-pointer\" id=\"::ID::_COPYTOTP\" onclick=\"GETTOTP(::ID::)\" style=\"height:38px;background-color:#fff;border-color:#d4d4d8;transform-origin:50% 50% 0;border-radius:.37956%/15.7895%\"> <span class=\"absolute inset-0 flex items-center justify-center text-black font-medium\" style=\"opacity:1\"><span style=\"transform-origin:50% 50% 0\">::COPYTOTP::</span></span> </div> </div> <div class=\"flex items-center border cursor-pointer justify-center\" onclick=\"DELETE(::ID::)\" style=\"width:38px;height:38px;background-color:#fff;border-color:#d4d4d8;transform-origin:50% 50% 0;border-radius:15.7895%\"> <svg t=\"1625736193380\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"1376\" width=\"20\" height=\"20\"> <path d=\"M744.727273 279.272727v558.545455a23.272727 23.272727 0 0 1-23.272728 23.272727H302.545455a23.272727 23.272727 0 0 1-23.272728-23.272727V279.272727h465.454546m69.818182-69.818182H209.454545v628.363637a93.090909 93.090909 0 0 0 93.09091 93.090909h418.90909a93.090909 93.090909 0 0 0 93.09091-93.090909V209.454545z\" p-id=\"1377\" fill=\"#a1a1aa\"></path> <path d=\"M430.545455 768a34.909091 34.909091 0 0 1-34.909091-34.909091v-279.272727a34.909091 34.909091 0 0 1 69.818181 0v279.272727a34.909091 34.909091 0 0 1-34.90909 34.909091zM593.454545 768a34.909091 34.909091 0 0 1-34.90909-34.909091v-279.272727a34.909091 34.909091 0 0 1 69.818181 0v279.272727a34.909091 34.909091 0 0 1-34.909091 34.909091zM884.363636 279.272727H139.636364a34.909091 34.909091 0 0 1 0-69.818182h744.727272a34.909091 34.909091 0 0 1 0 69.818182z\" p-id=\"1378\" fill=\"#a1a1aa\"></path> <path d=\"M613.236364 162.909091l5.818181 46.545454h-214.10909l5.818181-46.545454h202.472728m20.48-69.818182H390.283636a46.545455 46.545455 0 0 0-46.545454 40.727273L325.818182 279.272727h372.363636l-18.152727-145.454545a46.545455 46.545455 0 0 0-46.545455-40.727273z\" p-id=\"1379\" fill=\"#a1a1aa\"></path> </svg> </div> </div> </div> </div> </div> </div> </div> </div>";
+var card_code = "<div style=\"max-width:100%\" id=\"::ID::_CARD\"> <div class=\"relative col-start-2 col-end-3 lg:col-end-3 row-start-2 row-end-3 lg:row-start-3 lg:row-end-4 self-center pl-8 sm:px-6 md:px-8 pt-6 md:pt-8 lg:px-0 lg:pt-0\"> <div class=\"relative z-10 lg:m-8\"> <div class=\"relative shadow-lg flex leading-none\" style=\"border-radius:2.08333% 2.08333% 0 0/4.6875% 4.6875% 0 0;transform-origin:50% 50% 0\"> <div class=\"bg-white overflow-hidden flex w-full\" style=\"border-radius:2.08333% 2.08333% 0 0/4.6875% 4.6875% 0 0;transform-origin:50% 50% 0\"> <div class=\"relative z-10 flex-none bg-lime-300 border border-lime-200\" style=\"width:192px;height:256px;top:0;left:0;transform-origin:50% 50% 0;border-radius:0;margin-left:-192px\"> </div> <div class=\"self-start flex-auto flex flex-wrap items-baseline p-6\"> <div class=\"w-full relative flex flex-wrap items-baseline -mt-6 pt-6 pb-4\"> <div class=\"absolute -top-96 bottom-0 -left-96 -right-96 bg-black\" style=\"opacity:0;transform-origin:50% 50% 0\"></div> <div class=\"relative flex-auto\"> <h2 class=\"inline-flex text-black text-xl font-semibold\" style=\"opacity:1;transform-origin:50% 50% 0\">::USERNAME::</h2> </div> <div class=\"relative flex-auto flex-none w-full mt-2\"> <div class=\"inline-flex text-sm font-medium text-gray-500\" style=\"opacity:1;transform-origin:50% 50% 0\">::NAME::</div> </div> </div> <div class=\"flex-none w-full grid gap-3 text-center\" style=\"grid-template-columns:1fr 1fr auto\"> <div class=\"relative\"> <div class=\"absolute bg-black inset-px\" style=\"transform-origin:50% 50% 0;border-radius:4.44444%/16.6667%\"> </div> <div class=\"relative text-sm border cursor-pointer\" id=\"::ID::_COPYPASSWORD\" onclick=\"GETPASSWORD(::ID::)\" style=\"height:38px;background-color:#000;border-color:#000;transform-origin:50% 50% 0;border-radius:.37956%/15.7895%\"> <span class=\"absolute inset-0 flex items-center justify-center text-white font-medium\" style=\"opacity:1\"><span style=\"transform-origin:50% 50% 0\">复制密码</span></span> </div> </div> <div class=\"relative\" ::TOTPSTYLE::> <div class=\"absolute bg-black inset-px\" style=\"transform-origin:50% 50% 0;border-radius:4.44444%/16.6667%\"> </div> <div class=\"relative text-sm border cursor-pointer\" id=\"::ID::_COPYTOTP\" onclick=\"GETTOTP(::ID::)\" style=\"height:38px;background-color:#fff;border-color:#d4d4d8;transform-origin:50% 50% 0;border-radius:.37956%/15.7895%\"> <span class=\"absolute inset-0 flex items-center justify-center text-black font-medium\" style=\"opacity:1\"><span style=\"transform-origin:50% 50% 0\">复制TOTP码</span></span> </div> </div> <div class=\"flex items-center border cursor-pointer justify-center\" onclick=\"DELETE(::ID::)\" style=\"width:38px;height:38px;background-color:#fff;border-color:#d4d4d8;transform-origin:50% 50% 0;border-radius:15.7895%\"> <svg t=\"1625736193380\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"1376\" width=\"20\" height=\"20\"> <path d=\"M744.727273 279.272727v558.545455a23.272727 23.272727 0 0 1-23.272728 23.272727H302.545455a23.272727 23.272727 0 0 1-23.272728-23.272727V279.272727h465.454546m69.818182-69.818182H209.454545v628.363637a93.090909 93.090909 0 0 0 93.09091 93.090909h418.90909a93.090909 93.090909 0 0 0 93.09091-93.090909V209.454545z\" p-id=\"1377\" fill=\"#a1a1aa\"></path> <path d=\"M430.545455 768a34.909091 34.909091 0 0 1-34.909091-34.909091v-279.272727a34.909091 34.909091 0 0 1 69.818181 0v279.272727a34.909091 34.909091 0 0 1-34.90909 34.909091zM593.454545 768a34.909091 34.909091 0 0 1-34.90909-34.909091v-279.272727a34.909091 34.909091 0 0 1 69.818181 0v279.272727a34.909091 34.909091 0 0 1-34.909091 34.909091zM884.363636 279.272727H139.636364a34.909091 34.909091 0 0 1 0-69.818182h744.727272a34.909091 34.909091 0 0 1 0 69.818182z\" p-id=\"1378\" fill=\"#a1a1aa\"></path> <path d=\"M613.236364 162.909091l5.818181 46.545454h-214.10909l5.818181-46.545454h202.472728m20.48-69.818182H390.283636a46.545455 46.545455 0 0 0-46.545454 40.727273L325.818182 279.272727h372.363636l-18.152727-145.454545a46.545455 46.545455 0 0 0-46.545455-40.727273z\" p-id=\"1379\" fill=\"#a1a1aa\"></path> </svg> </div> </div> </div> </div> </div> </div> </div> </div>";
 // Exports
 /* harmony default export */ const card = (card_code);
-;// CONCATENATED MODULE: ./node_modules/_jssha@3.2.0@jssha/dist/sha.mjs
+;// CONCATENATED MODULE: ./node_modules/jssha/dist/sha.mjs
 /**
  * A JavaScript implementation of the SHA family of hashes - defined in FIPS PUB 180-4, FIPS PUB 202,
  * and SP 800-185 - as well as the corresponding HMAC implementation as defined in FIPS PUB 198-1.
@@ -190,11 +192,13 @@ const handle = async (req) => {
         info = {
             USERNAME: USERNAME,
             PASSWORD: PASSWORD,
+            RECAPTCHA: RECAPTCHA,
             KEY: KEY,
-            VER: package_namespaceObject.verison
+            VER: package_namespaceObject.i8
+
         }
     } catch (p) {
-        return new Response('没有设置账户、密码、或盐！')
+        return new Response('没有设置账户、密码、人机验证key、或盐！')
     }
     let conf = {}
     try {
@@ -216,12 +220,13 @@ const handle = async (req) => {
     }
     switch (path.split('?')[0]) {
         case '/check':
-            if (sq('username') === info.USERNAME && sq('password') === info.PASSWORD && await js_recaptcha(sq('recap'))) {
+            if (sq('username') === info.USERNAME && sq('password') === info.PASSWORD && await js_recaptcha(info.RECAPTCHA, sq('recap'), 'pass', 0.3)) {
                 return new Response(JSON.stringify({
                     success: true,
                     key: encry(JSON.stringify({
                         salt: ranS(ranN(10, 30)),
-                        info: info
+                        info: info,
+                        date: (new Date()).valueOf()
                     }))
                 }))
             } else {
@@ -247,9 +252,9 @@ const handle = async (req) => {
                     USERNAME: p.USERNAME,
                     PASSWORD: encry(p.PASSWORD),
                     NAME: p.NAME,
-                    TOPT: p.TOPT ? true : false
+                    TOTP: p.TOTP ? true : false
                 }
-                if (p.TOPT) { addp.TOTP_SERCET = p.TOTP_SERCET }
+                if (p.TOTP) { addp.TOTP_SERCET = encry(p.TOTP_SERCET) }
                 conf.ACCOUNTID += 1
                 conf.ACCOUNT[conf.ACCOUNTID] = addp
                 await KV.put("passless", JSON.stringify(conf))
@@ -264,13 +269,13 @@ const handle = async (req) => {
                 }))
             }
         case '/getpass':
-            /*if (!await checklogin(req, info)) {
+            if (!await js_checklogin(req, info)) {
                 return new Response(JSON.stringify({
                     success: false,
                     code: "",
                     msg: "未登录"
                 }))
-            }*/
+            }
             if (!sq('id')) {
                 return new Response(JSON.stringify({
                     success: false,
@@ -283,17 +288,18 @@ const handle = async (req) => {
                     code: "此id无对应值！"
                 }))
             }
-            if(sq('type')==='TOTP'){
+            if (sq('type') === 'TOTP') {
                 console.log(conf.ACCOUNT[Number(sq('id'))].TOTP_SERCET)
                 return new Response(JSON.stringify({
                     success: true,
-                    code: js_totp(conf.ACCOUNT[Number(sq('id'))].TOTP_SERCET)
+                    code: js_totp(decry(conf.ACCOUNT[Number(sq('id'))].TOTP_SERCET))
                 }))
-            }else{
-            return new Response(JSON.stringify({
-                success: true,
-                code: decry(conf.ACCOUNT[Number(sq('id'))].PASSWORD)
-            }))}
+            } else {
+                return new Response(JSON.stringify({
+                    success: true,
+                    code: decry(conf.ACCOUNT[Number(sq('id'))].PASSWORD)
+                }))
+            }
         case '/delete':
             if (!await js_checklogin(req, info)) {
                 return new Response(JSON.stringify({
@@ -303,7 +309,7 @@ const handle = async (req) => {
                 }))
             }
             delete conf.ACCOUNT[Number(sq('id'))]
-            await KV.put("passless",JSON.stringify(conf))
+            await KV.put("passless", JSON.stringify(conf))
             return new Response(JSON.stringify({
                 success: true
             }))
@@ -315,12 +321,8 @@ const handle = async (req) => {
                     n += card.replace(/::ID::/g, i)
                         .replace(/::USERNAME::/g, conf.ACCOUNT[i].USERNAME)
                         .replace(/::NAME::/g, conf.ACCOUNT[i].NAME)
-                        .replace(/::TOTPSTYLE::/g, conf.ACCOUNT[i].TOTP ? "" : "display:none")
+                        .replace(/::TOTPSTYLE::/g, conf.ACCOUNT[i].TOTP ? "" : 'style="display:none"')
 
-
-
-                        .replace(/::COPYPASSWORD::/g, conf.LANG.COPYPASSWORD)
-                        .replace(/::COPYTOTP::/g, conf.LANG.COPYTOTP)
                 }
                 n += add
                 return n
@@ -337,7 +339,7 @@ const handle = async (req) => {
 
 /***/ }),
 
-/***/ 454:
+/***/ 757:
 /***/ ((module, exports, __webpack_require__) => {
 
 var __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;var sjcl={cipher:{},hash:{},keyexchange:{},mode:{},misc:{},codec:{},exception:{corrupt:function(a){this.toString=function(){return"CORRUPT: "+this.message};this.message=a},invalid:function(a){this.toString=function(){return"INVALID: "+this.message};this.message=a},bug:function(a){this.toString=function(){return"BUG: "+this.message};this.message=a},notReady:function(a){this.toString=function(){return"NOT READY: "+this.message};this.message=a}}};
@@ -466,7 +468,7 @@ b){var c={},d;for(d=0;d<b.length;d++)void 0!==a[b[d]]&&(c[b[d]]=a[b[d]]);return 
 /******/ 	// startup
 /******/ 	// Load entry module and return exports
 /******/ 	// This entry module doesn't tell about it's top-level declarations so it can't be inlined
-/******/ 	var __webpack_exports__ = __webpack_require__(217);
+/******/ 	var __webpack_exports__ = __webpack_require__(985);
 /******/ 	
 /******/ })()
 ;

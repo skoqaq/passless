@@ -2,7 +2,7 @@
 import login from 'html-loader!./src/html/login.html'
 import { ranS, ranN } from './src/js/ran'
 import recaptcha from './src/js/recaptcha'
-import { verison } from './package.json'
+import { version } from './package.json'
 import defaultconfig from './config.default.json'
 import checklogin from './src/js/checklogin.js'
 
@@ -32,11 +32,13 @@ const handle = async (req) => {
         info = {
             USERNAME: USERNAME,
             PASSWORD: PASSWORD,
+            RECAPTCHA: RECAPTCHA,
             KEY: KEY,
-            VER: verison
+            VER: version
+
         }
     } catch (p) {
-        return new Response('没有设置账户、密码、或盐！')
+        return new Response('没有设置账户、密码、人机验证key、或盐！')
     }
     let conf = {}
     try {
@@ -58,12 +60,13 @@ const handle = async (req) => {
     }
     switch (path.split('?')[0]) {
         case '/check':
-            if (sq('username') === info.USERNAME && sq('password') === info.PASSWORD && await recaptcha(sq('recap'))) {
+            if (sq('username') === info.USERNAME && sq('password') === info.PASSWORD && await recaptcha(info.RECAPTCHA, sq('recap'), 'pass', 0.3)) {
                 return new Response(JSON.stringify({
                     success: true,
                     key: encry(JSON.stringify({
                         salt: ranS(ranN(10, 30)),
-                        info: info
+                        info: info,
+                        date: (new Date()).valueOf()
                     }))
                 }))
             } else {
@@ -89,9 +92,9 @@ const handle = async (req) => {
                     USERNAME: p.USERNAME,
                     PASSWORD: encry(p.PASSWORD),
                     NAME: p.NAME,
-                    TOPT: p.TOPT ? true : false
+                    TOTP: p.TOTP ? true : false
                 }
-                if (p.TOPT) { addp.TOTP_SERCET = p.TOTP_SERCET }
+                if (p.TOTP) { addp.TOTP_SERCET = encry(p.TOTP_SERCET) }
                 conf.ACCOUNTID += 1
                 conf.ACCOUNT[conf.ACCOUNTID] = addp
                 await KV.put("passless", JSON.stringify(conf))
@@ -106,13 +109,13 @@ const handle = async (req) => {
                 }))
             }
         case '/getpass':
-            /*if (!await checklogin(req, info)) {
+            if (!await checklogin(req, info)) {
                 return new Response(JSON.stringify({
                     success: false,
                     code: "",
                     msg: "未登录"
                 }))
-            }*/
+            }
             if (!sq('id')) {
                 return new Response(JSON.stringify({
                     success: false,
@@ -125,17 +128,18 @@ const handle = async (req) => {
                     code: "此id无对应值！"
                 }))
             }
-            if(sq('type')==='TOTP'){
+            if (sq('type') === 'TOTP') {
                 console.log(conf.ACCOUNT[Number(sq('id'))].TOTP_SERCET)
                 return new Response(JSON.stringify({
                     success: true,
-                    code: totp(conf.ACCOUNT[Number(sq('id'))].TOTP_SERCET)
+                    code: totp(decry(conf.ACCOUNT[Number(sq('id'))].TOTP_SERCET))
                 }))
-            }else{
-            return new Response(JSON.stringify({
-                success: true,
-                code: decry(conf.ACCOUNT[Number(sq('id'))].PASSWORD)
-            }))}
+            } else {
+                return new Response(JSON.stringify({
+                    success: true,
+                    code: decry(conf.ACCOUNT[Number(sq('id'))].PASSWORD)
+                }))
+            }
         case '/delete':
             if (!await checklogin(req, info)) {
                 return new Response(JSON.stringify({
@@ -145,7 +149,7 @@ const handle = async (req) => {
                 }))
             }
             delete conf.ACCOUNT[Number(sq('id'))]
-            await KV.put("passless",JSON.stringify(conf))
+            await KV.put("passless", JSON.stringify(conf))
             return new Response(JSON.stringify({
                 success: true
             }))
@@ -157,12 +161,8 @@ const handle = async (req) => {
                     n += card.replace(/::ID::/g, i)
                         .replace(/::USERNAME::/g, conf.ACCOUNT[i].USERNAME)
                         .replace(/::NAME::/g, conf.ACCOUNT[i].NAME)
-                        .replace(/::TOTPSTYLE::/g, conf.ACCOUNT[i].TOTP ? "" : "display:none")
+                        .replace(/::TOTPSTYLE::/g, conf.ACCOUNT[i].TOTP ? "" : 'style="display:none"')
 
-
-
-                        .replace(/::COPYPASSWORD::/g, conf.LANG.COPYPASSWORD)
-                        .replace(/::COPYTOTP::/g, conf.LANG.COPYTOTP)
                 }
                 n += add
                 return n

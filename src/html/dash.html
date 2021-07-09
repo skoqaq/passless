@@ -6,6 +6,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        img {
+            display: unset
+        }
+    </style>
 </head>
 
 <body>
@@ -13,23 +18,133 @@
 
 
     ::BODY::
-
+    <input id="copy" style="width:1px;height:1px">
 
 </body>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert/dist/sweetalert.min.js"></script>
 <script>
-window.ADD = () =>{
-    alert('ADD')
-}
-window.GETPASSWORD = (ID) =>{
-    alert('PASS')
-}
+    window.sw = () => {
 
-window.GETTOTP = (ID) =>{
-    alert('TOTP')
-}
+        cw();
+        swal({ title: "\n与后端通信中...", icon: "https://cdn.jsdelivr.net/gh/HexoPlusPlus/CDN@db63c79/loading.gif", text: "", button: false, closeModal: false, });
+    }
 
-window.DELETE = (ID) =>{
-    alert('DELETE')
-}
-    </script>
+    window.cw = () => {
+        try { swal.close() }
+        catch (p) { }
+    }
+    window.copy = (msg) => {
+        /* Get the text field */
+        var copyText = document.getElementById("copy");
+        copyText.value = msg
+        /* Select the text field */
+        copyText.select();
+        copyText.setSelectionRange(0, 99999); /* For mobile devices */
+
+        /* Copy the text inside the text field */
+        document.execCommand("copy");
+
+    };
+    window.ADD = async () => {
+        cw()
+        const esc = () => { swal("已退出添加程序", "", "error"); }
+        swal({
+            content: {
+                element: "input",
+                attributes: {
+                    placeholder: "账户",
+                    type: "text",
+                }
+            }
+        }).then(async (account) => {
+            if (account !== null && account !== "") {
+                swal({
+                    content: {
+                        element: "input",
+                        attributes: {
+                            placeholder: "密码",
+                            type: "password",
+                        }
+                    }
+                }).then(async (password) => {
+                    if (password !== null && password !== "") {
+                        swal({
+                            content: {
+                                element: "input",
+                                attributes: {
+                                    placeholder: "描述",
+                                    type: "text",
+                                }
+                            }
+                        }).then(async (content) => {
+                            if (password !== null) {
+                                swal({
+                                    content: {
+                                        element: "input",
+                                        attributes: {
+                                            placeholder: "二步验证，留空则不开启",
+                                            type: "text",
+                                        }
+                                    }
+                                }).then(async (totp) => {
+                                    if (totp !== null) {
+                                        let n = {
+                                            USERNAME: account,
+                                            NAME: content,
+                                            PASSWORD: password,
+                                            TOTP: totp === "" ? false : true
+                                        }
+                                        if (n.TOTP) { n.TOTP_SERCET = totp }
+                                        const p = await (await fetch(`/add`, { body: JSON.stringify(n), method: "post" })).json()
+                                        if (p.success) {
+                                            swal("添加成功！", ``, "success").then(() => { window.location.reload() })
+                                        } else {
+                                            swal("添加失败！", p.msg, "error");
+                                        }
+                                    } else { esc() }
+                                })
+                            } else { esc() }
+                        })
+                    } else { esc() }
+                })
+            } else {
+                esc()
+            }
+        })
+    }
+    window.GETPASSWORD = async (ID) => {
+        sw()
+        const p = await (await fetch(`/getpass?id=${ID}`)).json()
+        if (p.success) {
+            swal("密码已复制", `ID为${ID}的账户密码已复制到你的剪贴板`, "success");
+            window.copy(p.code)
+        } else {
+            swal("密码未复制！", p.code, "error");
+        }
+
+    }
+
+    window.GETTOTP = async (ID) => {
+        sw()
+        const p = await (await fetch(`/getpass?id=${ID}&type=TOTP`)).json()
+        if (p.success) {
+            swal("TOTP码已复制", `ID为${ID}的TOTP码已复制到你的剪贴板`, "success");
+            window.copy(p.code)
+        } else {
+            swal("TOTP码未复制！", p.code, "error");
+        }
+
+    }
+
+    window.DELETE = async (ID) => {
+        sw()
+        const p = await (await fetch(`/delete?id=${ID}`)).json()
+        if (p.success) {
+            swal("删除成功", `ID为${ID}的账户已删除`, "success");
+        } else {
+            swal("删除失败", `ID为${ID}的账户未删除`, "error");
+        }
+    }
+</script>
+
 </html>
