@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>PasswordLess Dashboard</title>
+    <title>PassLess Dashboard</title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
@@ -23,10 +23,13 @@
 </body>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert/dist/sweetalert.min.js"></script>
 <script>
+    window.rload = ()=>{
+        window.location.search = `?${(new Date()).valueOf()}`
+    }
     window.sw = () => {
 
         cw();
-        swal({ title: "\n与后端通信中...", icon: "https://cdn.jsdelivr.net/gh/HexoPlusPlus/CDN@db63c79/loading.gif", text: "", button: false, closeModal: false, });
+        swal({ title: "\n与后端通信中...\n", icon: "https://cdn.jsdelivr.net/gh/HexoPlusPlus/CDN@db63c79/loading.gif", text: "\n", button: false, closeModal: false, });
     }
 
     window.cw = () => {
@@ -95,9 +98,10 @@
                                             TOTP: totp === "" ? false : true
                                         }
                                         if (n.TOTP) { n.TOTP_SERCET = totp }
+                                        sw();
                                         const p = await (await fetch(`/add`, { body: JSON.stringify(n), method: "post" })).json()
                                         if (p.success) {
-                                            swal("添加成功！", ``, "success").then(() => { window.location.reload() })
+                                            swal("添加成功！", ``, "success").then(() => { rload() })
                                         } else {
                                             swal("添加失败！", p.msg, "error");
                                         }
@@ -140,7 +144,7 @@
         sw()
         const p = await (await fetch(`/delete?id=${ID}`)).json()
         if (p.success) {
-            swal("删除成功", `ID为${ID}的账户已删除`, "success");
+            swal("删除成功", `ID为${ID}的账户已删除`, "success").then(()=>{rload()})
         } else {
             swal("删除失败", `ID为${ID}的账户未删除`, "error");
         }
