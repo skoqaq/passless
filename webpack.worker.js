@@ -5,7 +5,7 @@ const config = {
         filename: "index.worker.js"
     },
     optimization: {
-        minimize: false
+        minimize: true
         //开发模式为false不混淆
     }
 };
