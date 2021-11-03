@@ -23,7 +23,7 @@
 </body>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert/dist/sweetalert.min.js"></script>
 <script>
-    window.rload = ()=>{
+    window.rload = () => {
         window.location.search = `?${(new Date()).valueOf()}`
     }
     window.sw = () => {
@@ -37,15 +37,40 @@
         catch (p) { }
     }
     window.copy = (msg) => {
-        /* Get the text field */
-        var copyText = document.getElementById("copy");
-        copyText.value = msg
-        /* Select the text field */
-        copyText.select();
-        copyText.setSelectionRange(0, 99999); /* For mobile devices */
-
-        /* Copy the text inside the text field */
+        const slider = document.getElementById('copy')
+        slider.value = msg;
+        slider.type = "text"
+        slider.select();
+        slider.setSelectionRange(0, 99999);
         document.execCommand("copy");
+        swal({
+            title: "是否显示密码/TOTP？",
+            buttons: {
+                cancel: {
+                    text: "不需要！",
+                    value: null,
+                    visible: true
+                },
+                confirm: {
+                    text: "是的",
+                    value: true,
+                    visible: true
+                }
+            }
+        }).then((p) => {
+
+            if (p) {
+                var soga = document.createElement("input");
+                soga.value = msg
+                swal({
+                    title: '这是返回的值',
+                    content: soga,
+                    button: {
+                        text: "好的！"
+                    }
+                })
+            }
+        })
 
     };
     window.ADD = async () => {
@@ -144,7 +169,7 @@
         sw()
         const p = await (await fetch(`/delete?id=${ID}`)).json()
         if (p.success) {
-            swal("删除成功", `ID为${ID}的账户已删除`, "success").then(()=>{rload()})
+            swal("删除成功", `ID为${ID}的账户已删除`, "success").then(() => { rload() })
         } else {
             swal("删除失败", `ID为${ID}的账户未删除`, "error");
         }

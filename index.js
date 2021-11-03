@@ -33,6 +33,7 @@ const handle = async (req) => {
             USERNAME: USERNAME,
             PASSWORD: PASSWORD,
             RECAPTCHA: RECAPTCHA,
+            RECAPTCHAPUB: RECAPTCHAPUB,
             KEY: KEY,
             VER: version
 
@@ -170,7 +171,7 @@ const handle = async (req) => {
 
 
         case '/login':
-            return new Response(login.replace(/::COLOR::/g, conf.COLOR), { headers: { "content-type": "text/html; charset=UTF-8" } })
+            return new Response(login.replace(/::COLOR::/g, conf.COLOR).replace(/::PUB::/g, conf.RECAPTCHAPUB), { headers: { "content-type": "text/html; charset=UTF-8" } })
         default:
             return Response.redirect(`https://${domain}/dash`, 301)
     }

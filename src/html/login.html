@@ -254,7 +254,7 @@
         </div>
         <button class="floating-btn" id="login"><i class="icon-arrow"></i></button>
     </div>
-    <script src="https://recaptcha.net/recaptcha/api.js?render=6Lc6tp8aAAAAAO7y-YkhZQ3eYYt8FZnBi873CTGD"></script>
+    <script src="https://recaptcha.net/recaptcha/api.js?render=::PUB::"></script>
     <script>
         (() => {
             document.getElementById('login').addEventListener('click', async () => {
@@ -262,7 +262,7 @@
                 const password = document.getElementById('password').value
                 document.getElementById('p').innerHTML = "<h4>正在人机验证中...</h4>"
                 grecaptcha.ready(() => {
-                    grecaptcha.execute('6Lc6tp8aAAAAAO7y-YkhZQ3eYYt8FZnBi873CTGD', { action: 'pass' }).then(async (token) => {
+                    grecaptcha.execute('::PUB::', { action: 'pass' }).then(async (token) => {
                         document.getElementById('p').innerHTML = "<h4>正在与后端通讯中...</h4>"
                         const res = (await (await fetch(`/check?username=${username}&password=${password}&recap=${token}`)).json())
                         if (res["success"]) {
