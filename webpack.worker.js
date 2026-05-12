@@ -1,12 +1,17 @@
 const config = {
+    mode: 'production',
     entry: './index.js',
     output: {
         path: `${__dirname}/dist/`,
         filename: "index.worker.js"
     },
+    resolve: {
+        fallback: {
+            "crypto": false
+        }
+    },
     optimization: {
         minimize: true
-        //开发模式为false不混淆
     }
 };
 

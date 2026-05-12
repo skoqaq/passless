@@ -6,174 +6,327 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
-        img {
-            display: unset
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        input:focus,
+        button:focus {
+            outline: none;
+        }
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+        .modal-enter {
+            animation: modalIn 0.2s ease-out;
+        }
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .fade-in {
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
         }
     </style>
 </head>
 
-<body>
+<body class="bg-gray-50 min-h-screen">
 
+    <nav class="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-14">
+                <div class="flex items-center gap-3">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-yellow-500 flex-shrink-0">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span class="font-bold text-gray-800 text-base">PassLess</span>
+                    <span class="hidden sm:inline text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full" id="countBadge">0 个账户</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <input type="text" id="searchInput" placeholder="搜索账户..." autocomplete="off" class="h-8 w-32 sm:w-48 text-sm bg-gray-100 border border-gray-200 rounded-lg px-3 text-gray-600 placeholder-gray-400 focus:bg-white focus:border-yellow-400 transition-all">
+                    <a href="/login" class="text-sm text-gray-400 hover:text-red-500 transition-colors flex items-center gap-1.5">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        <span class="hidden sm:inline">退出</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
 
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div id="cardGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 fade-in">
+            ::BODY::
+        </div>
+        <div id="emptyState" class="hidden text-center py-20">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-16 h-16 mx-auto text-gray-200 mb-4">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <p class="text-gray-300 text-lg font-medium">没有匹配的账户</p>
+        </div>
+    </main>
 
-    ::BODY::
-    <input id="copy" style="width:1px;height:1px">
+    <div id="addModal" class="fixed inset-0 z-50 hidden modal-overlay flex items-center justify-center p-4 fade-in" onclick="hideAddModal(event)">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md modal-enter" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-6 pt-6 pb-2">
+                <h3 class="text-lg font-bold text-gray-800">添加新账户</h3>
+                <button onclick="hideAddModal()" class="text-gray-400 hover:text-gray-600 transition-colors">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="px-6 pb-6 pt-2 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">账户 *</label>
+                    <input id="addAccount" autocomplete="off" class="w-full h-10 px-3 text-sm border border-gray-200 rounded-lg focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500 transition-all" placeholder="用户名或邮箱">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">密码 *</label>
+                    <input id="addPassword" type="password" autocomplete="off" class="w-full h-10 px-3 text-sm border border-gray-200 rounded-lg focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500 transition-all" placeholder="密码">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">描述</label>
+                    <input id="addName" class="w-full h-10 px-3 text-sm border border-gray-200 rounded-lg focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500 transition-all" placeholder="网站或备注">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">两步验证密钥</label>
+                    <input id="addTotp" class="w-full h-10 px-3 text-sm border border-gray-200 rounded-lg focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500 transition-all" placeholder="留空则不开启">
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button onclick="hideAddModal()" class="flex-1 h-10 text-sm font-medium text-gray-600 bg-gray-100 border border-gray-200 rounded-lg hover:bg-gray-200 transition-colors">取消</button>
+                    <button onclick="submitAddForm()" id="addSubmitBtn" class="flex-1 h-10 text-sm font-medium text-white rounded-lg transition-colors flex items-center justify-center gap-2" style="background-color: ::COLOR::;">
+                        <span class="add-spinner hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                        <span class="add-text">添加</span>
+                    </button>
+                </div>
+                <p id="addError" class="text-red-500 text-xs text-center hidden"></p>
+            </div>
+        </div>
+    </div>
+
+    <input id="copy" style="position:fixed;left:-9999px;top:-9999px;opacity:0">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert/dist/sweetalert.min.js"></script>
+    <script>
+        (() => {
+            const grid = document.getElementById('cardGrid');
+            const searchInput = document.getElementById('searchInput');
+            const emptyState = document.getElementById('emptyState');
+            const countBadge = document.getElementById('countBadge');
+
+            const updateCount = () => {
+                const items = grid.querySelectorAll('.card-item');
+                const visible = [...items].filter(el => el.style.display !== 'none');
+                const total = items.length - 1;
+                countBadge.textContent = `${visible.length} / ${total} 个账户`;
+                emptyState.classList.toggle('hidden', visible.length > 0);
+            };
+
+            searchInput.addEventListener('input', () => {
+                const q = searchInput.value.trim().toLowerCase();
+                const items = grid.querySelectorAll('.card-item');
+                let visibleCount = 0;
+                items.forEach(el => {
+                    const text = el.textContent.toLowerCase();
+                    if (!q || text.includes(q)) {
+                        el.style.display = '';
+                        visibleCount++;
+                    } else {
+                        el.style.display = 'none';
+                    }
+                });
+                updateCount();
+            });
+
+            updateCount();
+        })();
+
+        window.rload = () => {
+            window.location.search = `?${Date.now()}`
+        }
+
+        window.sw = () => {
+            cw();
+            swal({ title: "\n与后端通信中...\n", icon: "https://cdn.jsdelivr.net/gh/HexoPlusPlus/CDN@db63c79/loading.gif", text: "\n", button: false, closeModal: false, });
+        }
+
+        window.cw = () => {
+            try { swal.close() } catch (p) { }
+        }
+
+        window.copy = (msg) => {
+            const slider = document.getElementById('copy');
+            slider.value = msg;
+            slider.select();
+            slider.setSelectionRange(0, 99999);
+            document.execCommand("copy");
+            swal({
+                title: "已复制到剪贴板",
+                text: "是否显示密码/TOTP？",
+                buttons: {
+                    cancel: { text: "不需要", value: null, visible: true },
+                    confirm: { text: "显示", value: true, visible: true }
+                }
+            }).then((show) => {
+                if (show) {
+                    var input = document.createElement("input");
+                    input.value = msg;
+                    input.className = "w-full text-center border-0";
+                    swal({ title: '密码内容', content: input, button: "好的" });
+                }
+            });
+        };
+
+        window.GETPASSWORD = async (ID) => {
+            sw();
+            try {
+                const p = await (await fetch(`/getpass?id=${ID}`)).json();
+                cw();
+                if (p.success) {
+                    swal({ title: "密码已复制", text: `账户 #${ID} 的密码已复制到剪贴板`, icon: "success" });
+                    window.copy(p.code);
+                } else {
+                    swal({ title: "获取失败", text: p.code || "未知错误", icon: "error" });
+                }
+            } catch (e) {
+                cw();
+                swal({ title: "网络错误", text: "请重试", icon: "error" });
+            }
+        };
+
+        window.GETTOTP = async (ID) => {
+            sw();
+            try {
+                const p = await (await fetch(`/getpass?id=${ID}&type=TOTP`)).json();
+                cw();
+                if (p.success) {
+                    swal({ title: "TOTP码已复制", text: `账户 #${ID} 的TOTP码已复制到剪贴板`, icon: "success" });
+                    window.copy(p.code);
+                } else {
+                    swal({ title: "获取失败", text: p.code || "未知错误", icon: "error" });
+                }
+            } catch (e) {
+                cw();
+                swal({ title: "网络错误", text: "请重试", icon: "error" });
+            }
+        };
+
+        window.DELETE = async (ID) => {
+            swal({
+                title: "确认删除",
+                text: `确定要删除账户 #${ID} 吗？此操作不可撤销。`,
+                icon: "warning",
+                buttons: {
+                    cancel: { text: "取消", value: null, visible: true },
+                    confirm: { text: "删除", value: true, visible: true }
+                },
+                dangerMode: true,
+            }).then(async (confirmed) => {
+                if (!confirmed) return;
+                sw();
+                try {
+                    const p = await (await fetch(`/delete?id=${ID}`)).json();
+                    cw();
+                    if (p.success) {
+                        swal({ title: "删除成功", text: `账户 #${ID} 已删除`, icon: "success" }).then(() => rload());
+                    } else {
+                        swal({ title: "删除失败", text: p.msg || "未知错误", icon: "error" });
+                    }
+                } catch (e) {
+                    cw();
+                    swal({ title: "网络错误", text: "请重试", icon: "error" });
+                }
+            });
+        };
+
+        window.showAddModal = () => {
+            document.getElementById('addAccount').value = '';
+            document.getElementById('addPassword').value = '';
+            document.getElementById('addName').value = '';
+            document.getElementById('addTotp').value = '';
+            document.getElementById('addError').classList.add('hidden');
+            document.getElementById('addModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('addAccount').focus(), 100);
+        };
+
+        window.hideAddModal = (e) => {
+            if (e && e.target !== e.currentTarget) return;
+            document.getElementById('addModal').classList.add('hidden');
+        };
+
+        window.submitAddForm = async () => {
+            const account = document.getElementById('addAccount').value.trim();
+            const password = document.getElementById('addPassword').value.trim();
+            const name = document.getElementById('addName').value.trim() || account;
+            const totp = document.getElementById('addTotp').value.trim();
+            const errorEl = document.getElementById('addError');
+            const btn = document.getElementById('addSubmitBtn');
+
+            if (!account) { errorEl.textContent = '请输入账户名'; errorEl.classList.remove('hidden'); return; }
+            if (!password) { errorEl.textContent = '请输入密码'; errorEl.classList.remove('hidden'); return; }
+
+            errorEl.classList.add('hidden');
+
+            btn.classList.add('opacity-70', 'pointer-events-none');
+            btn.querySelector('.add-spinner').classList.remove('hidden');
+            btn.querySelector('.add-text').textContent = '添加中...';
+
+            try {
+                const body = {
+                    USERNAME: account,
+                    PASSWORD: password,
+                    NAME: name,
+                    TOTP: totp ? true : false
+                };
+                if (totp) body.TOTP_SERCET = totp;
+
+                const p = await (await fetch('/add', { body: JSON.stringify(body), method: "post" })).json();
+
+                if (p.success) {
+                    swal({ title: "添加成功", text: "新账户已保存", icon: "success" }).then(() => rload());
+                } else {
+                    errorEl.textContent = p.msg || '添加失败';
+                    errorEl.classList.remove('hidden');
+                }
+            } catch (e) {
+                errorEl.textContent = '网络错误，请重试';
+                errorEl.classList.remove('hidden');
+            }
+
+            btn.classList.remove('opacity-70', 'pointer-events-none');
+            btn.querySelector('.add-spinner').classList.add('hidden');
+            btn.querySelector('.add-text').textContent = '添加';
+        };
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') hideAddModal();
+        });
+    </script>
 
 </body>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert/dist/sweetalert.min.js"></script>
-<script>
-    window.rload = () => {
-        window.location.search = `?${(new Date()).valueOf()}`
-    }
-    window.sw = () => {
-
-        cw();
-        swal({ title: "\n与后端通信中...\n", icon: "https://cdn.jsdelivr.net/gh/HexoPlusPlus/CDN@db63c79/loading.gif", text: "\n", button: false, closeModal: false, });
-    }
-
-    window.cw = () => {
-        try { swal.close() }
-        catch (p) { }
-    }
-    window.copy = (msg) => {
-        const slider = document.getElementById('copy')
-        slider.value = msg;
-        slider.type = "text"
-        slider.select();
-        slider.setSelectionRange(0, 99999);
-        document.execCommand("copy");
-        swal({
-            title: "是否显示密码/TOTP？",
-            buttons: {
-                cancel: {
-                    text: "不需要！",
-                    value: null,
-                    visible: true
-                },
-                confirm: {
-                    text: "是的",
-                    value: true,
-                    visible: true
-                }
-            }
-        }).then((p) => {
-
-            if (p) {
-                var soga = document.createElement("input");
-                soga.value = msg
-                swal({
-                    title: '这是返回的值',
-                    content: soga,
-                    button: {
-                        text: "好的！"
-                    }
-                })
-            }
-        })
-
-    };
-    window.ADD = async () => {
-        cw()
-        const esc = () => { swal("已退出添加程序", "", "error"); }
-        swal({
-            content: {
-                element: "input",
-                attributes: {
-                    placeholder: "账户",
-                    type: "text",
-                }
-            }
-        }).then(async (account) => {
-            if (account !== null && account !== "") {
-                swal({
-                    content: {
-                        element: "input",
-                        attributes: {
-                            placeholder: "密码",
-                            type: "password",
-                        }
-                    }
-                }).then(async (password) => {
-                    if (password !== null && password !== "") {
-                        swal({
-                            content: {
-                                element: "input",
-                                attributes: {
-                                    placeholder: "描述",
-                                    type: "text",
-                                }
-                            }
-                        }).then(async (content) => {
-                            if (password !== null) {
-                                swal({
-                                    content: {
-                                        element: "input",
-                                        attributes: {
-                                            placeholder: "二步验证，留空则不开启",
-                                            type: "text",
-                                        }
-                                    }
-                                }).then(async (totp) => {
-                                    if (totp !== null) {
-                                        let n = {
-                                            USERNAME: account,
-                                            NAME: content,
-                                            PASSWORD: password,
-                                            TOTP: totp === "" ? false : true
-                                        }
-                                        if (n.TOTP) { n.TOTP_SERCET = totp }
-                                        sw();
-                                        const p = await (await fetch(`/add`, { body: JSON.stringify(n), method: "post" })).json()
-                                        if (p.success) {
-                                            swal("添加成功！", ``, "success").then(() => { rload() })
-                                        } else {
-                                            swal("添加失败！", p.msg, "error");
-                                        }
-                                    } else { esc() }
-                                })
-                            } else { esc() }
-                        })
-                    } else { esc() }
-                })
-            } else {
-                esc()
-            }
-        })
-    }
-    window.GETPASSWORD = async (ID) => {
-        sw()
-        const p = await (await fetch(`/getpass?id=${ID}`)).json()
-        if (p.success) {
-            swal("密码已复制", `ID为${ID}的账户密码已复制到你的剪贴板`, "success");
-            window.copy(p.code)
-        } else {
-            swal("密码未复制！", p.code, "error");
-        }
-
-    }
-
-    window.GETTOTP = async (ID) => {
-        sw()
-        const p = await (await fetch(`/getpass?id=${ID}&type=TOTP`)).json()
-        if (p.success) {
-            swal("TOTP码已复制", `ID为${ID}的TOTP码已复制到你的剪贴板`, "success");
-            window.copy(p.code)
-        } else {
-            swal("TOTP码未复制！", p.code, "error");
-        }
-
-    }
-
-    window.DELETE = async (ID) => {
-        sw()
-        const p = await (await fetch(`/delete?id=${ID}`)).json()
-        if (p.success) {
-            swal("删除成功", `ID为${ID}的账户已删除`, "success").then(() => { rload() })
-        } else {
-            swal("删除失败", `ID为${ID}的账户未删除`, "error");
-        }
-    }
-</script>
 
 </html>
