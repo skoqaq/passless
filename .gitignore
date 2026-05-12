@@ -1,2 +1,5 @@
 node_modules/*
 .vscode/*
+AGENTS.md
+dist/
+package-lock copy.json

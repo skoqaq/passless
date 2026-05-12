@@ -2,7 +2,7 @@
 import login from 'html-loader!./src/html/login.html'
 import { ranS, ranN } from './src/js/ran'
 import recaptcha from './src/js/recaptcha'
-import { version } from './package.json'
+import pkg from './package.json'
 import defaultconfig from './config.default.json'
 import checklogin from './src/js/checklogin.js'
 
@@ -35,7 +35,7 @@ const handle = async (req) => {
             RECAPTCHA: RECAPTCHA,
             RECAPTCHAPUB: RECAPTCHAPUB,
             KEY: KEY,
-            VER: version
+            VER: pkg.version
 
         }
     } catch (p) {
@@ -156,16 +156,17 @@ const handle = async (req) => {
             }))
         case '/dash':
             if (!await checklogin(req, info)) { return Response.redirect(`https://${domain}/login`, 301) }
-            return new Response(dash.replace(/::BODY::/g, () => {
+            return new Response(dash.replace(/::COLOR::/g, conf.COLOR).replace(/::BODY::/g, () => {
                 let n = ""
                 for (var i in conf.ACCOUNT) {
                     n += card.replace(/::ID::/g, i)
                         .replace(/::USERNAME::/g, conf.ACCOUNT[i].USERNAME)
                         .replace(/::NAME::/g, conf.ACCOUNT[i].NAME)
                         .replace(/::TOTPSTYLE::/g, conf.ACCOUNT[i].TOTP ? "" : 'style="display:none"')
+                        .replace(/::COLOR::/g, conf.COLOR)
 
                 }
-                n += add
+                n += add.replace(/::COLOR::/g, conf.COLOR)
                 return n
             }), { headers: { "content-type": "text/html; charset=UTF-8" } })
 

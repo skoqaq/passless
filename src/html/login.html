@@ -6,6 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PassLess</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
 
     <style>
         *,
@@ -16,269 +17,301 @@
 
         html {
             position: relative;
-            background: ::COLOR::;
-            font-family: 'Roboto', sans-serif;
+            min-height: 100vh;
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, ::COLOR::18, ::COLOR::44);
         }
 
-        .thumbur {
-            width: 150px;
-            height: 150px;
-            position: relative;
-            background-color: #efefef;
-            *zoom: 1;
-            filter: progid:DXImageTransform.Microsoft.gradient(gradientType=1, startColorstr='#FFEFEFEF', endColorstr='#FFE1E1E1');
-            background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuMCIgeTE9IjAuNSIgeDI9IjEuMCIgeTI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2VmZWZlZiIvPjxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjZWZlZmVmIi8+PHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNlMWUxZTEiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMWUxZTEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyYWQpIiAvPjwvc3ZnPiA=');
-            background-size: 100%;
-            background-image: -webkit-gradient(linear, 0% 50%, 100% 50%, color-stop(0%, #efefef), color-stop(50%, #efefef), color-stop(50%, #e1e1e1), color-stop(100%, #e1e1e1));
-            background-image: -webkit-linear-gradient(left, #efefef 0%, #efefef 50%, #e1e1e1 50%, #e1e1e1 100%);
-            background-image: linear-gradient(to right, #efefef 0%, #efefef 50%, #e1e1e1 50%, #e1e1e1 100%);
-            margin: auto;
-            border-radius: 100%;
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
         }
 
-        .thumbur:before {
-            content: '';
-            position: absolute;
-            width: 6px;
-            height: 12px;
-            background-color: #efefef;
-            left: 50%;
-            bottom: 50px;
-            z-index: 5;
-            -ms-transform: translateX(-50%);
-            -webkit-transform: translateX(-50%);
-            transform: translateX(-50%);
-            border-bottom-left-radius: 2px;
-            border-bottom-right-radius: 2px;
-        }
-
-        .icon-lock {
-            position: relative;
-            width: 80px;
-            height: 60px;
-            background: #FFA000;
-            margin: auto;
-            -ms-transform: translateY(60px);
-            -webkit-transform: translateY(60px);
-            transform: translateY(60px);
-            border-radius: 8px;
-            box-shadow: 0 0 2px #F57C00 inset;
-        }
-
-        .icon-lock:after {
-            content: '';
-            position: absolute;
-            width: 50px;
-            height: 35px;
-            border: 9px solid #F57C00;
-            border-bottom: none;
-            bottom: 100%;
-            left: 50%;
-            -ms-transform: translateX(-50%);
-            -webkit-transform: translateX(-50%);
-            transform: translateX(-50%);
-            border-top-left-radius: 50px;
-            border-top-right-radius: 50px;
-        }
-
-        .icon-lock:before {
-            content: '';
-            position: absolute;
-            width: 12px;
-            height: 12px;
-            background-color: #efefef;
-            left: 50%;
-            top: 20px;
-            -ms-transform: translateX(-50%);
-            -webkit-transform: translateX(-50%);
-            transform: translateX(-50%);
-            border-radius: 100%;
+        .login-container {
+            width: 100%;
+            max-width: 400px;
         }
 
         .panel-lite {
-            margin: 20px auto;
-            max-width: 360px;
-            background: #fff;
-            padding: 45px 20px;
-            border-radius: 4px;
-            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px 32px 32px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
             position: relative;
+            transition: opacity 0.3s;
+        }
+
+        .panel-lite.loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .lock-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            display: block;
+        }
+
+        .lock-icon svg {
+            width: 100%;
+            height: 100%;
         }
 
         .panel-lite h4 {
-            font-weight: 400;
-            font-size: 24px;
+            font-weight: 500;
+            font-size: 22px;
             text-align: center;
             color: ::COLOR::;
-            margin: 15px auto;
-        }
-
-        .panel-lite a {
-            display: inline-block;
-            margin-top: 25px;
-            text-decoration: none;
-            color: ::COLOR::;
-            font-size: 14px;
+            margin: 0 0 28px;
         }
 
         .form-group {
             position: relative;
             font-size: 15px;
             color: #666;
-        }
-
-        .form-group+.form-group {
-            margin-top: 30px;
+            margin-bottom: 24px;
         }
 
         .form-group .form-label {
             position: absolute;
             z-index: 1;
             left: 0;
-            top: 5px;
-            -webkit-transition: 0.3s;
-            transition: 0.3s;
+            top: 12px;
+            font-size: 15px;
+            color: #999;
+            transition: 0.25s ease;
+            pointer-events: none;
         }
 
         .form-group .form-control {
             width: 100%;
             position: relative;
             z-index: 3;
-            height: 35px;
+            height: 42px;
             background: none;
             border: none;
-            padding: 5px 0;
-            -webkit-transition: 0.3s;
-            transition: 0.3s;
-            border-bottom: 1px solid #777;
+            padding: 16px 0 4px;
+            font-size: 16px;
+            color: #333;
+            border-bottom: 1.5px solid #ddd;
+            transition: 0.25s ease;
+            outline: none;
+            font-family: inherit;
         }
 
-        .form-group .form-control:invalid {
-            outline: none;
-        }
-
-        .form-group .form-control:focus,
-        .form-group .form-control:valid {
-            outline: none;
-            color: ::COLOR::;
-            box-shadow: 0 1px::COLOR::;
+        .form-group .form-control:focus {
             border-color: ::COLOR::;
+            box-shadow: 0 1.5px 0 ::COLOR::;
         }
 
-        .form-group .form-control:focus+.form-label,
-        .form-group .form-control:valid+.form-label {
+        .form-group .form-control:focus + .form-label,
+        .form-group .form-control:not(:placeholder-shown) + .form-label {
             font-size: 12px;
-            -ms-transform: translateY(-15px);
-            -webkit-transform: translateY(-15px);
-            transform: translateY(-15px);
+            color: ::COLOR::;
+            transform: translateY(-8px);
         }
 
-        .floating-btn {
-            background: ::COLOR::;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            color: #fff;
-            font-size: 32px;
+        .form-group .form-control::placeholder {
+            color: transparent;
+        }
+
+        .login-btn {
+            width: 100%;
+            height: 48px;
             border: none;
-            position: absolute;
-            margin: auto;
-            -webkit-transition: 0.3s;
-            transition: 0.3s;
-            box-shadow: 1px 0px 0px rgba(0, 0, 0, 0.3) inset;
-            margin: auto;
-            right: -30px;
-            bottom: 90px;
+            border-radius: 12px;
+            background: ::COLOR::;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+            font-family: inherit;
             cursor: pointer;
-        }
-
-        .floating-btn:hover {
-            box-shadow: 0 0 0 rgba(0, 0, 0, 0.3) inset, 0 3px 6px rgba(0, 0, 0, 0.16), 0 5px 11px rgba(0, 0, 0, 0.23);
-        }
-
-        .floating-btn:hover .icon-arrow {
-            -ms-transform: rotate(45deg) scale(1.2);
-            -webkit-transform: rotate(45deg) scale(1.2);
-            transform: rotate(45deg) scale(1.2);
-        }
-
-        .floating-btn:focus,
-        .floating-btn:active {
-            outline: none;
-        }
-
-        .icon-arrow {
+            transition: 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 8px;
             position: relative;
-            width: 13px;
-            height: 13px;
-            border-right: 3px solid #fff;
-            border-top: 3px solid #fff;
-            display: block;
-            -ms-transform: rotate(45deg);
-            -webkit-transform: rotate(45deg);
-            transform: rotate(45deg);
-            margin: auto;
-            -webkit-transition: 0.3s;
-            transition: 0.3s;
         }
 
-        .icon-arrow:after {
-            content: '';
-            position: absolute;
-            width: 18px;
-            height: 3px;
-            background: #fff;
-            left: -5px;
-            top: 5px;
-            -ms-transform: rotate(-45deg);
-            -webkit-transform: rotate(-45deg);
-            transform: rotate(-45deg);
+        .login-btn:hover {
+            filter: brightness(1.08);
+            box-shadow: 0 4px 16px ::COLOR::44;
+        }
+
+        .login-btn:active {
+            transform: scale(0.98);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            filter: none;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2.5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        .login-btn.loading .spinner {
+            display: inline-block;
+        }
+
+        .login-btn.loading .btn-text {
+            display: none;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .error-msg {
+            color: #e74c3c;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 16px;
+            min-height: 20px;
+            transition: 0.25s ease;
+            opacity: 0;
+        }
+
+        .error-msg.show {
+            opacity: 1;
+        }
+
+        .status-text {
+            text-align: center;
+            font-size: 15px;
+            color: ::COLOR::;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        .powered {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
         }
     </style>
 </head>
 
 <body>
 
-    <div class="panel-lite" id="p">
-        <div class="thumbur">
-            <div class="icon-lock"></div>
+    <div class="login-container">
+        <div class="panel-lite" id="panel">
+            <div class="lock-icon">
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="14" y="28" width="36" height="26" rx="4" fill="::COLOR::"/>
+                    <path d="M22 28V20a10 10 0 0 1 20 0v8" stroke="::COLOR::" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    <circle cx="32" cy="42" r="4" fill="#fff"/>
+                    <rect x="30" y="42" width="4" height="6" rx="1" fill="#fff"/>
+                </svg>
+            </div>
+            <h4>用户登录</h4>
+
+            <div class="form-group">
+                <input class="form-control" id="username" placeholder="用户名" autocomplete="username" />
+                <label class="form-label">用户名</label>
+            </div>
+            <div class="form-group">
+                <input type="password" class="form-control" id="password" placeholder="密码" autocomplete="current-password" />
+                <label class="form-label">密码</label>
+            </div>
+
+            <button class="login-btn" id="login">
+                <span class="spinner"></span>
+                <span class="btn-text">登 录</span>
+            </button>
+
+            <div class="error-msg" id="errorMsg"></div>
+            <div id="statusArea"></div>
         </div>
-        <h4>用户登录</h4>
-        <div class="form-group">
-            <input required="required" class="form-control" id="username" />
-            <label class="form-label">用户名 </label>
-        </div>
-        <div class="form-group">
-            <input type="password" required="required" class="form-control" id="password" />
-            <label class="form-label">密　码</label>
-        </div>
-        <button class="floating-btn" id="login"><i class="icon-arrow"></i></button>
+        <div class="powered">PassLess · 轻量密码管理器</div>
     </div>
+
     <script src="https://recaptcha.net/recaptcha/api.js?render=::PUB::"></script>
     <script>
         (() => {
+            const panel = document.getElementById('panel');
+            const loginBtn = document.getElementById('login');
+            const errorMsg = document.getElementById('errorMsg');
+            const statusArea = document.getElementById('statusArea');
+
+            const setStatus = (text) => {
+                statusArea.innerHTML = text ? `<p class="status-text">${text}</p>` : '';
+            };
+
+            const setError = (msg) => {
+                errorMsg.textContent = msg;
+                errorMsg.classList.toggle('show', !!msg);
+            };
+
+            const setLoading = (loading) => {
+                loginBtn.classList.toggle('loading', loading);
+                loginBtn.disabled = loading;
+                panel.classList.toggle('loading', loading);
+            };
+
             document.getElementById('login').addEventListener('click', async () => {
-                const username = document.getElementById('username').value
-                const password = document.getElementById('password').value
-                document.getElementById('p').innerHTML = "<h4>正在人机验证中...</h4>"
+                const username = document.getElementById('username').value.trim();
+                const password = document.getElementById('password').value.trim();
+
+                setError('');
+
+                if (!username || !password) {
+                    setError('请输入用户名和密码');
+                    return;
+                }
+
+                setLoading(true);
+                setStatus('正在人机验证...');
+
                 grecaptcha.ready(() => {
                     grecaptcha.execute('::PUB::', { action: 'pass' }).then(async (token) => {
-                        document.getElementById('p').innerHTML = "<h4>正在与后端通讯中...</h4>"
-                        const res = (await (await fetch(`/check?username=${username}&password=${password}&recap=${token}`)).json())
-                        if (res["success"]) {
-                            document.getElementById('p').innerHTML = "<h4>登陆成功，正在跳转！</h4>"
-                            document.cookie = "key=" + res["key"]
-                            document.location.href = `${document.location.origin}/dash?${(new Date()).valueOf()}`
-                        } else {
-                            document.getElementById('p').innerHTML = "<h4>登陆失败！</h4>"
+                        setStatus('正在与后端通讯...');
+                        try {
+                            const res = await (await fetch(`/check?username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}&recap=${token}`)).json();
+                            if (res["success"]) {
+                                setStatus('登录成功，正在跳转！');
+                                document.cookie = "key=" + res["key"] + "; path=/";
+                                window.location.href = `${window.location.origin}/dash?${Date.now()}`;
+                            } else {
+                                setLoading(false);
+                                setStatus('');
+                                setError('登录失败，请检查用户名和密码');
+                            }
+                        } catch (e) {
+                            setLoading(false);
+                            setStatus('');
+                            setError('网络错误，请重试');
                         }
+                    });
+                });
+            });
 
-                    })
-                })
-
-            })
+            document.getElementById('password').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') document.getElementById('login').click();
+            });
         })()
-
     </script>
 </body>
 
