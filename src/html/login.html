@@ -292,7 +292,7 @@
                             const res = await (await fetch(`/check?username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}&recap=${token}`)).json();
                             if (res["success"]) {
                                 setStatus('登录成功，正在跳转！');
-                                document.cookie = "key=" + res["key"] + "; path=/";
+                                document.cookie = "key=" + encodeURIComponent(res["key"]) + "; path=/";
                                 window.location.href = `${window.location.origin}/dash?${Date.now()}`;
                             } else {
                                 setLoading(false);
