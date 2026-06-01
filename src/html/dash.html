@@ -9,15 +9,16 @@
     <style>
         :root {
             --accent: ::COLOR::;
-            --accent-soft: ::COLOR::24;
-            --accent-strong: ::COLOR::42;
-            --paper-card: rgba(255, 251, 243, 0.92);
-            --paper-strong: #fffdf8;
-            --ink: #221f1b;
-            --muted: #6d655a;
-            --line: rgba(34, 31, 27, 0.1);
-            --danger: #b44a38;
-            --shadow: 0 20px 55px rgba(76, 58, 32, 0.12);
+            --accent-ui: #476a8d;
+            --accent-soft: rgba(71, 106, 141, 0.14);
+            --accent-strong: rgba(71, 106, 141, 0.24);
+            --paper-card: rgba(248, 251, 254, 0.92);
+            --paper-strong: #fbfdff;
+            --ink: #162131;
+            --muted: #617285;
+            --line: rgba(22, 33, 49, 0.12);
+            --danger: #b14f5a;
+            --shadow: 0 16px 40px rgba(26, 41, 58, 0.08);
         }
 
         * {
@@ -33,10 +34,7 @@
             margin: 0;
             font-family: 'Noto Sans SC', sans-serif;
             color: var(--ink);
-            background:
-                radial-gradient(circle at top right, var(--accent-soft), transparent 28%),
-                radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.45), transparent 30%),
-                linear-gradient(180deg, #f9f4ea 0%, #f3ebde 100%);
+            background: linear-gradient(180deg, #edf3f9 0%, #e6eef7 100%);
         }
 
         body::before {
@@ -45,10 +43,10 @@
             inset: 0;
             pointer-events: none;
             background-image:
-                linear-gradient(rgba(34, 31, 27, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(34, 31, 27, 0.03) 1px, transparent 1px);
-            background-size: 24px 24px;
-            opacity: 0.26;
+                linear-gradient(rgba(22, 33, 49, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(22, 33, 49, 0.035) 1px, transparent 1px);
+            background-size: 28px 28px;
+            opacity: 0.2;
         }
 
         button,
@@ -75,8 +73,8 @@
             gap: 18px;
             padding: 18px 22px;
             border: 1px solid var(--line);
-            border-radius: 24px;
-            background: rgba(255, 252, 245, 0.82);
+            border-radius: 0;
+            background: rgba(248, 251, 254, 0.86);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             box-shadow: var(--shadow);
@@ -94,12 +92,12 @@
         .brand-icon {
             width: 46px;
             height: 46px;
-            border-radius: 16px;
+            border-radius: 0;
             display: grid;
             place-items: center;
-            background: linear-gradient(135deg, var(--accent-soft), rgba(255, 255, 255, 0.8));
-            color: var(--accent);
-            border: 1px solid rgba(34, 31, 27, 0.08);
+            background: rgba(233, 240, 247, 0.92);
+            color: var(--accent-ui);
+            border: 1px solid rgba(22, 33, 49, 0.08);
             flex-shrink: 0;
         }
 
@@ -142,15 +140,15 @@
             align-items: center;
             gap: 10px;
             padding: 0 14px;
-            border-radius: 16px;
+            border-radius: 0;
             border: 1px solid var(--line);
-            background: rgba(255, 255, 255, 0.72);
+            background: rgba(255, 255, 255, 0.82);
         }
 
         .search-field svg {
             width: 17px;
             height: 17px;
-            color: rgba(34, 31, 27, 0.48);
+            color: rgba(22, 33, 49, 0.48);
             flex-shrink: 0;
         }
 
@@ -171,13 +169,13 @@
         .toolbar-button {
             height: 46px;
             padding: 0 16px;
-            border-radius: 16px;
+            border-radius: 0;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            transition: box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
             text-decoration: none;
             font-weight: 600;
         }
@@ -189,34 +187,28 @@
 
         .toolbar-button.primary {
             color: #fff;
-            background: linear-gradient(135deg, var(--accent), #302923 190%);
+            background: linear-gradient(180deg, #476a8d, #36546f 100%);
             box-shadow: 0 14px 28px var(--accent-strong);
-        }
-
-        .toolbar-button.primary:hover {
-            transform: translateY(-1px);
         }
 
         .toolbar-button.ghost {
             color: var(--muted);
             border: 1px solid var(--line);
-            background: rgba(255, 255, 255, 0.72);
+            background: rgba(255, 255, 255, 0.8);
         }
 
         .toolbar-button.ghost:hover {
             color: var(--danger);
-            border-color: rgba(180, 74, 56, 0.2);
-            background: rgba(180, 74, 56, 0.08);
+            border-color: rgba(177, 79, 90, 0.22);
+            background: rgba(177, 79, 90, 0.08);
         }
 
         .overview {
             margin-top: 20px;
             padding: 28px;
             border: 1px solid var(--line);
-            border-radius: 28px;
-            background:
-                linear-gradient(135deg, rgba(255, 255, 255, 0.84), rgba(255, 249, 240, 0.98)),
-                radial-gradient(circle at top left, var(--accent-soft), transparent 28%);
+            border-radius: 0;
+            background: linear-gradient(180deg, rgba(244, 248, 252, 0.98), rgba(237, 244, 250, 0.98));
             box-shadow: var(--shadow);
             display: grid;
             grid-template-columns: minmax(0, 1.3fr) minmax(280px, 420px);
@@ -262,9 +254,9 @@
 
         .metric {
             padding: 16px 18px;
-            border-radius: 20px;
-            background: rgba(255, 255, 255, 0.78);
-            border: 1px solid rgba(34, 31, 27, 0.08);
+            border-radius: 0;
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(22, 33, 49, 0.08);
             display: grid;
             gap: 8px;
         }
@@ -283,7 +275,7 @@
         }
 
         .metric.accent {
-            background: linear-gradient(145deg, var(--accent-soft), rgba(255, 255, 255, 0.86));
+            background: rgba(233, 240, 247, 0.96);
         }
 
         .board {
@@ -300,31 +292,30 @@
         .vault-card {
             position: relative;
             min-height: 208px;
-            border-radius: 24px;
+            border-radius: 0;
             border: 1px solid var(--line);
             background: var(--paper-card);
             box-shadow: var(--shadow);
             overflow: hidden;
-            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            transition: box-shadow 0.22s ease, border-color 0.22s ease;
         }
 
         .vault-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 24px 60px rgba(76, 58, 32, 0.16);
-            border-color: rgba(34, 31, 27, 0.14);
+            box-shadow: 0 22px 44px rgba(26, 41, 58, 0.1);
+            border-color: rgba(22, 33, 49, 0.18);
         }
 
         .card-accent {
-            height: 5px;
+            height: 4px;
             width: 100%;
-            background: linear-gradient(90deg, var(--accent), rgba(34, 31, 27, 0.22));
+            background: linear-gradient(90deg, var(--accent-ui), rgba(22, 33, 49, 0.16));
         }
 
         .card-body {
             padding: 20px;
             display: grid;
             gap: 18px;
-            height: calc(100% - 5px);
+            height: calc(100% - 4px);
         }
 
         .card-title-wrap {
@@ -346,9 +337,9 @@
             gap: 6px;
             min-height: 28px;
             padding: 0 10px;
-            border-radius: 999px;
-            border: 1px solid rgba(34, 31, 27, 0.08);
-            background: rgba(255, 255, 255, 0.75);
+            border-radius: 0;
+            border: 1px solid rgba(22, 33, 49, 0.08);
+            background: rgba(255, 255, 255, 0.82);
             font-size: 12px;
             color: var(--muted);
             white-space: nowrap;
@@ -357,7 +348,7 @@
         .meta-pill svg {
             width: 12px;
             height: 12px;
-            color: var(--accent);
+            color: var(--accent-ui);
         }
 
         .credential-title {
@@ -378,7 +369,7 @@
 
         .credential-divider {
             height: 1px;
-            background: linear-gradient(90deg, rgba(34, 31, 27, 0.12), transparent);
+            background: linear-gradient(90deg, rgba(22, 33, 49, 0.12), transparent);
         }
 
         .card-actions {
@@ -390,14 +381,14 @@
 
         .action-button {
             min-height: 44px;
-            border-radius: 14px;
+            border-radius: 0;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             padding: 0 14px;
             cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            transition: box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
             font-weight: 600;
         }
 
@@ -408,31 +399,27 @@
 
         .action-button.primary {
             color: #fff;
-            background: linear-gradient(135deg, var(--accent), #342d26 180%);
+            background: linear-gradient(180deg, #476a8d, #36546f 100%);
         }
 
         .action-button.secondary {
             color: var(--ink);
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.86);
             border: 1px solid var(--line);
         }
 
         .action-button.icon {
             width: 44px;
             padding: 0;
-            color: rgba(34, 31, 27, 0.62);
-            background: rgba(255, 255, 255, 0.74);
+            color: rgba(22, 33, 49, 0.62);
+            background: rgba(255, 255, 255, 0.82);
             border: 1px solid var(--line);
-        }
-
-        .action-button:hover {
-            transform: translateY(-1px);
         }
 
         .action-button.icon:hover {
             color: var(--danger);
-            border-color: rgba(180, 74, 56, 0.2);
-            background: rgba(180, 74, 56, 0.08);
+            border-color: rgba(177, 79, 90, 0.2);
+            background: rgba(177, 79, 90, 0.08);
         }
 
         .add-card-shell {
@@ -443,22 +430,19 @@
             width: 100%;
             height: 100%;
             padding: 22px;
-            border-radius: 24px;
-            border: 1px dashed rgba(34, 31, 27, 0.18);
-            background:
-                linear-gradient(160deg, rgba(255, 255, 255, 0.76), rgba(247, 240, 227, 0.96)),
-                radial-gradient(circle at top left, var(--accent-soft), transparent 28%);
+            border-radius: 0;
+            border: 1px dashed rgba(22, 33, 49, 0.2);
+            background: linear-gradient(180deg, rgba(245, 249, 253, 0.98), rgba(237, 244, 250, 0.98));
             box-shadow: var(--shadow);
             display: grid;
             place-items: center;
             cursor: pointer;
-            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+            transition: border-color 0.22s ease, box-shadow 0.22s ease;
         }
 
         .add-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(34, 31, 27, 0.28);
-            box-shadow: 0 24px 60px rgba(76, 58, 32, 0.15);
+            border-color: rgba(22, 33, 49, 0.3);
+            box-shadow: 0 22px 44px rgba(26, 41, 58, 0.1);
         }
 
         .add-card-inner {
@@ -472,12 +456,12 @@
         .add-card-icon {
             width: 64px;
             height: 64px;
-            border-radius: 18px;
+            border-radius: 0;
             display: grid;
             place-items: center;
-            background: rgba(255, 255, 255, 0.72);
-            border: 1px solid rgba(34, 31, 27, 0.08);
-            color: var(--accent);
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(22, 33, 49, 0.08);
+            color: var(--accent-ui);
         }
 
         .add-card-icon svg {
@@ -501,9 +485,9 @@
         .empty-state {
             margin-top: 18px;
             padding: 46px 24px;
-            border-radius: 24px;
+            border-radius: 0;
             border: 1px solid var(--line);
-            background: rgba(255, 255, 255, 0.76);
+            background: rgba(255, 255, 255, 0.82);
             text-align: center;
             box-shadow: var(--shadow);
         }
@@ -511,7 +495,7 @@
         .empty-state svg {
             width: 58px;
             height: 58px;
-            color: rgba(34, 31, 27, 0.24);
+            color: rgba(22, 33, 49, 0.24);
             margin-bottom: 14px;
         }
 
@@ -542,17 +526,17 @@
             align-items: center;
             justify-content: center;
             padding: 16px;
-            background: rgba(23, 20, 17, 0.36);
+            background: rgba(17, 24, 39, 0.34);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
         }
 
         .modal-card {
             width: min(100%, 540px);
-            border-radius: 28px;
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 0;
+            border: 1px solid rgba(22, 33, 49, 0.08);
             background: var(--paper-strong);
-            box-shadow: 0 26px 70px rgba(31, 26, 18, 0.26);
+            box-shadow: 0 26px 70px rgba(26, 41, 58, 0.18);
             overflow: hidden;
             animation: modalIn 0.18s ease-out;
         }
@@ -585,9 +569,9 @@
         .modal-close {
             width: 40px;
             height: 40px;
-            border-radius: 14px;
+            border-radius: 0;
             border: 1px solid var(--line);
-            background: rgba(255, 255, 255, 0.76);
+            background: rgba(255, 255, 255, 0.84);
             display: grid;
             place-items: center;
             cursor: pointer;
@@ -613,27 +597,28 @@
         .field-grid label {
             font-size: 13px;
             font-weight: 700;
-            color: rgba(34, 31, 27, 0.82);
+            color: rgba(22, 33, 49, 0.82);
         }
 
         .field-grid input {
             width: 100%;
             min-height: 50px;
-            border-radius: 16px;
+            border-radius: 0;
             border: 1px solid var(--line);
-            background: rgba(255, 255, 255, 0.84);
+            background: rgba(255, 255, 255, 0.9);
             padding: 0 15px;
             outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
 
         .field-grid input:focus {
-            border-color: var(--accent);
+            border-color: var(--accent-ui);
             box-shadow: 0 0 0 4px var(--accent-soft);
+            background: #fff;
         }
 
         .field-grid input::placeholder {
-            color: rgba(109, 101, 90, 0.56);
+            color: rgba(97, 114, 133, 0.56);
         }
 
         .modal-actions {
@@ -645,7 +630,7 @@
 
         .modal-button {
             min-height: 48px;
-            border-radius: 16px;
+            border-radius: 0;
             border: 1px solid var(--line);
             cursor: pointer;
             font-weight: 700;
@@ -656,12 +641,12 @@
         }
 
         .modal-button.secondary {
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.82);
             color: var(--muted);
         }
 
         .modal-button.primary {
-            background: linear-gradient(135deg, var(--accent), #302923 180%);
+            background: linear-gradient(180deg, #476a8d, #36546f 100%);
             color: #fff;
             border-color: transparent;
         }
