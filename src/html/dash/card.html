@@ -1,25 +1,43 @@
-<div id="::ID::_CARD" class="card-item">
-    <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5 overflow-hidden flex flex-col">
-        <div class="h-1.5 w-full" style="background-color: ::COLOR::;"></div>
-        <div class="p-5 flex-1 flex flex-col">
-            <div class="mb-3">
-                <h2 class="text-lg font-bold text-gray-900 truncate">::USERNAME::</h2>
-                <p class="text-sm text-gray-500 mt-0.5 truncate">::NAME::</p>
-            </div>
-            <div class="mt-auto flex gap-2 items-center">
-                <button onclick="GETPASSWORD(::ID::)" class="flex-1 h-9 px-3 text-sm font-medium text-white rounded-lg transition-colors duration-150" style="background-color: ::COLOR::;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='brightness(1)'">
-                    复制密码
-                </button>
-                <button onclick="GETTOTP(::ID::)" ::TOTPSTYLE:: class="flex-1 h-9 px-3 text-sm font-medium text-gray-700 bg-gray-100 border border-gray-200 rounded-lg hover:bg-gray-200 transition-colors duration-150">
-                    复制TOTP
-                </button>
-                <button onclick="DELETE(::ID::)" class="flex-shrink-0 w-9 h-9 flex items-center justify-center bg-gray-100 border border-gray-200 rounded-lg hover:bg-red-50 hover:border-red-200 hover:text-red-500 transition-colors duration-150 text-gray-400 group">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 group-hover:text-red-500 transition-colors">
-                        <polyline points="3 6 5 6 21 6"></polyline>
-                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+<div id="::ID::_CARD" class="vault-card credential-card card-item" data-search="::USERNAME:: ::NAME::">
+    <div class="card-accent"></div>
+    <div class="card-body">
+        <div class="card-title-wrap">
+            <div class="card-id-row">
+                <span class="meta-pill">#::ID::</span>
+                <span class="meta-pill" ::TOTPSTYLE::>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                     </svg>
-                </button>
+                    TOTP
+                </span>
             </div>
+            <h2 class="credential-title">::USERNAME::</h2>
+            <p class="credential-subtitle">::NAME::</p>
+        </div>
+        <div class="credential-divider"></div>
+        <div class="card-actions">
+            <button type="button" onclick="GETPASSWORD(::ID::)" class="action-button primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 16V4"></path>
+                    <path d="m7 11 5 5 5-5"></path>
+                    <path d="M5 20h14"></path>
+                </svg>
+                复制密码
+            </button>
+            <button type="button" onclick="GETTOTP(::ID::)" ::TOTPSTYLE:: class="action-button secondary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 3"></path>
+                </svg>
+                复制 TOTP
+            </button>
+            <button type="button" onclick="DELETE(::ID::)" class="action-button icon" title="删除条目" aria-label="删除条目">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+            </button>
         </div>
     </div>
 </div>
