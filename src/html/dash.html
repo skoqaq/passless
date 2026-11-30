@@ -875,19 +875,19 @@
             <div class="modal-body">
                 <div class="field-grid">
                     <label for="addAccount">账户 *</label>
-                    <input id="addAccount" autocomplete="off" placeholder="用户名或邮箱">
+                    <input id="addAccount" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="用户名或邮箱">
                 </div>
                 <div class="field-grid">
                     <label for="addPassword">密码 *</label>
-                    <input id="addPassword" type="password" autocomplete="off" placeholder="输入要托管的密码">
+                    <input id="addPassword" type="password" autocomplete="new-password" spellcheck="false" autocapitalize="off" placeholder="输入要托管的密码">
                 </div>
                 <div class="field-grid">
                     <label for="addName">描述</label>
-                    <input id="addName" placeholder="站点名称或备注">
+                    <input id="addName" autocomplete="off" spellcheck="false" placeholder="站点名称或备注">
                 </div>
                 <div class="field-grid">
                     <label for="addTotp">两步验证密钥</label>
-                    <input id="addTotp" placeholder="留空则不启用 TOTP">
+                    <input id="addTotp" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="留空则不启用 TOTP">
                 </div>
                 <p class="modal-hint">如果未填写描述，系统会默认使用账户名作为展示标题。</p>
                 <p id="addError" class="modal-error hidden"></p>
@@ -902,7 +902,7 @@
         </div>
     </div>
 
-    <input id="copy">
+    <input id="copy" type="text" autocomplete="off" tabindex="-1" aria-hidden="true">
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert/dist/sweetalert.min.js"></script>
     <script>
