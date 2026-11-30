@@ -1,85 +1,59 @@
 # passless
 
-无服务器实现的密码管理器，运行在 Cloudflare Workers 上，功能类似 Bitwarden。
+给密码找个安身处。跑在 Cloudflare Workers 上，不用自己维护服务器，一个 Worker 加一个 KV 命名空间就能跑起来，免费套餐对个人来说绰绰有余。
 
-## 特点
+设计上偏自用：整个库只有一个管理员账号，没有用户系统，也没有分享功能。登录进来看到自己的密码卡片，点一下复制密码或 TOTP 验证码，需要就加一条，完事。
 
-- **零服务器** — 完全运行在 Cloudflare Workers 上，无需自建后端
-- **端到端加密** — 密码使用 SJCL 加密，加密密钥不离开 Workers 环境
-- **TOTP 支持** — 内置两步验证码生成 (RFC 6238)
-- **reCAPTCHA 保护** — 登录时通过 reCAPTCHA v3 防止暴力破解
-- **加密会话** — Cookie 会话有效期 1 小时
+## 它是怎么工作的
 
-## 快速开始
+- 所有数据（账户列表、加密后的密码、TOTP 密钥）存在 KV 的同一个条目里
+- 密码写入前用 SJCL 加密，密钥是你自己设的环境变量 `KEY`，只存在于你的 Worker 环境里，不在代码仓库中
+- 登录先过 reCAPTCHA v3 人机验证（评分低于 0.3 的请求直接拒绝），会话是一个加密 Cookie，一小时后过期
+- 把话说清楚：解密发生在服务端，取密码时 Worker 解密后发给浏览器复制到剪贴板。所以这不是 Bitwarden 意义上的端到端加密，`KEY` 请设得足够随机，别和别处的密码复用
 
-### 前置条件
-
-- Cloudflare 账户
-- 可用的 Workers KV 命名空间
-- Node.js 与 npm
-
-### 部署
-
-1. 安装依赖并构建 Worker：
+## 部署
 
 ```sh
 npm install
 npm run build:js
 ```
 
-输出文件为 `dist/index.worker.js`。
+构建产物是 `dist/index.worker.js`。到 [Cloudflare 控制台](https://dash.cloudflare.com)建一个 Worker，把产物内容粘进去（或者用 wrangler 上传），然后：
 
-2. 在 [Cloudflare Workers 仪表板](https://dash.cloudflare.com) 中：
-   - 创建一个新的 Worker
-   - 将 `dist/index.worker.js` 的内容粘贴到编辑器中
-   - 绑定一个 KV 命名空间，变量名设为 `KV`
-   - 设置以下环境变量（Secret）：
+1. 绑定一个 KV 命名空间，变量名必须叫 `KV`
+2. 在 Settings → Variables 里设置这几个 Secret：
 
 | 变量 | 说明 |
 |------|------|
-| `USERNAME` | 管理员登录用户名 |
-| `PASSWORD` | 管理员登录密码 |
-| `RECAPTCHA` | reCAPTCHA v3 密钥（服务器端） |
-| `RECAPTCHAPUB` | reCAPTCHA v3 公钥（客户端） |
-| `KEY` | SJCL 加密密钥（任意字符串，用于加密存储的密码） |
+| `USERNAME` | 管理员用户名 |
+| `PASSWORD` | 管理员密码 |
+| `RECAPTCHA` | reCAPTCHA v3 服务端密钥 |
+| `RECAPTCHAPUB` | reCAPTCHA v3 站点密钥（前端用） |
+| `KEY` | 加密密钥，任意长随机字符串 |
 
-3. 保存并部署。
+3. 保存部署，访问 Worker 域名即可登录
+
+reCAPTCHA 密钥在 Google reCAPTCHA 控制台申请，选 v3 类型。前端走的是 recaptcha.net 镜像域名，国内网络也能加载。
 
 ## 开发
-
-### 构建
 
 ```sh
 npm run build:js
 ```
 
-Webpack 会将 `index.js` 及其依赖打包为 `dist/index.worker.js`。
-
-### 项目结构
+webpack 把 `index.js` 和所有依赖（包括 HTML 模板）打成单文件 `dist/index.worker.js`。没有 dev server，也没有测试，改完构建、贴上去就能验证。
 
 ```
-index.js              — Worker 入口，路由处理
+index.js              Worker 入口和所有路由
 src/js/
-  cry.js              — SJCL 加密/解密
-  checklogin.js       — Cookie 会话验证
-  ran.js              — 随机字符串/数字生成
-  recaptcha.js        — reCAPTCHA v3 服务端验证
-  totp.js             — TOTP 两步验证码生成
-src/html/             — HTML 模板（通过 html-loader 内联）
-  login.html, dash.html, dash/add.html, dash/card.html
-config.default.json   — KV 初始种子与默认顶层配置
-LICENSE               — ISC 许可证
+  cry.js              SJCL 加密/解密
+  checklogin.js       会话 Cookie 校验
+  ran.js              随机字符串
+  recaptcha.js        reCAPTCHA v3 服务端验证
+  totp.js             TOTP 验证码生成（RFC 6238）
+src/html/             页面模板，经 html-loader 内联进 bundle
+config.default.json   首次启动时写入 KV 的种子数据
 ```
-
-### 技术栈
-
-- [Cloudflare Workers](https://workers.cloudflare.com/) — 运行时
-- [Workers KV](https://developers.cloudflare.com/kv/) — 存储
-- [SJCL](https://bitwiseshiftleft.github.io/sjcl/) — 前端加密
-- [jsSHA](https://github.com/Caligatio/jsSHA) — TOTP (HMAC-SHA1)
-- [reCAPTCHA v3](https://developers.google.com/recaptcha/intro) — 人机验证
-- [Webpack](https://webpack.js.org/) — 打包
-- [html-loader](https://webpack.js.org/loaders/html-loader/) — HTML 模板内联
 
 ## 许可证
 
