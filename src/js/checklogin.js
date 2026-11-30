@@ -8,7 +8,7 @@ const checklogin = async (req, info) => {
         const key = getCookie(req, "key")
         if (!key) { return false }
 
-        const session = JSON.parse(decry(key))
+        const session = JSON.parse(await decry(key))
         if (!session || !session.info || !Number.isFinite(session.date)) {
             return false
         }
