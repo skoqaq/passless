@@ -15,13 +15,15 @@
 ### 前置条件
 
 - Cloudflare 账户
-- Cloudflare Workers 订阅（用于 KV 存储）
+- 可用的 Workers KV 命名空间
+- Node.js 与 npm
 
 ### 部署
 
-1. 构建 Worker 脚本：
+1. 安装依赖并构建 Worker：
 
 ```sh
+npm install
 npm run build:js
 ```
 
@@ -42,12 +44,6 @@ npm run build:js
 | `KEY` | SJCL 加密密钥（任意字符串，用于加密存储的密码） |
 
 3. 保存并部署。
-
-### 使用
-
-- 访问 Worker 域名，自动跳转到仪表板
-- 首次访问会使用 `config.default.json` 初始化 KV 存储
-- 登录后可以添加、查看、删除密码条目
 
 ## 开发
 
@@ -71,7 +67,8 @@ src/js/
   totp.js             — TOTP 两步验证码生成
 src/html/             — HTML 模板（通过 html-loader 内联）
   login.html, dash.html, dash/add.html, dash/card.html
-config.default.json   — KV 初始数据（首次运行时写入）
+config.default.json   — KV 初始种子与默认顶层配置
+LICENSE               — ISC 许可证
 ```
 
 ### 技术栈
@@ -86,4 +83,4 @@ config.default.json   — KV 初始数据（首次运行时写入）
 
 ## 许可证
 
-ISC © ChenYFan
+[ISC](./LICENSE) © ChenYFan
