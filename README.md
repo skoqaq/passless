@@ -7,7 +7,8 @@
 ## 它是怎么工作的
 
 - 所有数据（账户列表、加密后的密码、TOTP 密钥）存在 KV 的同一个条目里
-- 密码写入前用 SJCL 加密，密钥是你自己设的环境变量 `KEY`，只存在于你的 Worker 环境里，不在代码仓库中
+- 加密用的是平台原生的 WebCrypto：AES-256-GCM 认证加密，随机 IV，密文格式带 `v2:` 前缀。密钥由环境变量 `KEY` 经 SHA-256 归一化得到，只存在于你的 Worker 环境里，不在代码仓库中
+- 旧版本 SJCL 加密的数据会在部署后首次访问时自动重新加密成新格式，无需手动迁移；确认迁移完成后可以 `npm uninstall sjcl`
 - 登录先过 reCAPTCHA v3 人机验证（评分低于 0.3 的请求直接拒绝），会话是一个加密 Cookie，一小时后过期
 - 把话说清楚：解密发生在服务端，取密码时 Worker 解密后发给浏览器复制到剪贴板。所以这不是 Bitwarden 意义上的端到端加密，`KEY` 请设得足够随机，别和别处的密码复用
 
@@ -29,7 +30,7 @@ npm run build:js
 | `PASSWORD` | 管理员密码 |
 | `RECAPTCHA` | reCAPTCHA v3 服务端密钥 |
 | `RECAPTCHAPUB` | reCAPTCHA v3 站点密钥（前端用） |
-| `KEY` | 加密密钥，任意长随机字符串 |
+| `KEY` | 加密密钥，务必用高熵随机串，比如 `openssl rand -base64 32` 的输出 |
 
 3. 保存部署，访问 Worker 域名即可登录
 
@@ -46,7 +47,7 @@ webpack 把 `index.js` 和所有依赖（包括 HTML 模板）打成单文件 `d
 ```
 index.js              Worker 入口和所有路由
 src/js/
-  cry.js              SJCL 加密/解密
+  cry.js              加密/解密（WebCrypto AES-GCM，旧数据走 SJCL 兼容读取）
   checklogin.js       会话 Cookie 校验
   ran.js              随机字符串
   recaptcha.js        reCAPTCHA v3 服务端验证
@@ -54,6 +55,15 @@ src/js/
 src/html/             页面模板，经 html-loader 内联进 bundle
 config.default.json   首次启动时写入 KV 的种子数据
 ```
+
+## 技术栈
+
+- [Cloudflare Workers](https://workers.cloudflare.com/) — 运行时，加密用的 WebCrypto 是平台原生能力，不依赖第三方密码学库
+- [Workers KV](https://developers.cloudflare.com/kv/) — 存储
+- [SJCL](https://bitwiseshiftleft.github.io/sjcl/) — 仅用于解密旧版本加密的历史数据，迁移完成后可移除
+- [jsSHA](https://github.com/Caligatio/jsSHA) — TOTP 的 HMAC-SHA1 计算
+- [reCAPTCHA v3](https://developers.google.com/recaptcha/intro) — 登录人机验证
+- [Webpack](https://webpack.js.org/) + [html-loader](https://webpack.js.org/loaders/html-loader/) — 打包与 HTML 模板内联
 
 ## 许可证
 

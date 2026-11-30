@@ -79,7 +79,7 @@ const renderDashboard = (conf) => {
     })
 }
 
-const createSessionKey = (info) => {
+const createSessionKey = async (info) => {
     return encry(JSON.stringify({
         salt: ranS(ranN(10, 30)),
         info: info,
@@ -95,7 +95,7 @@ const handleCheck = async (info, sq) => {
     ) {
         return new Response(JSON.stringify({
             success: true,
-            key: createSessionKey(info)
+            key: await createSessionKey(info)
         }))
     }
 
@@ -120,13 +120,13 @@ const handleAdd = async (req, info, conf) => {
 
         const nextAccount = {
             USERNAME: payload.USERNAME,
-            PASSWORD: encry(payload.PASSWORD),
+            PASSWORD: await encry(payload.PASSWORD),
             NAME: payload.NAME,
             TOTP: payload.TOTP ? true : false
         }
 
         if (payload.TOTP) {
-            nextAccount.TOTP_SERCET = encry(payload.TOTP_SERCET)
+            nextAccount.TOTP_SERCET = await encry(payload.TOTP_SERCET)
         }
 
         conf.ACCOUNTID += 1
@@ -170,16 +170,21 @@ const handleGetPass = async (req, info, conf, sq) => {
     }
 
     if (sq('type') === 'TOTP') {
-        console.log(account.TOTP_SERCET)
+        if (!account.TOTP_SERCET) {
+            return new Response(JSON.stringify({
+                success: false,
+                code: "此id无TOTP！"
+            }))
+        }
         return new Response(JSON.stringify({
             success: true,
-            code: totp(decry(account.TOTP_SERCET))
+            code: totp(await decry(account.TOTP_SERCET))
         }))
     }
 
     return new Response(JSON.stringify({
         success: true,
-        code: decry(account.PASSWORD)
+        code: await decry(account.PASSWORD)
     }))
 }
 
@@ -200,6 +205,29 @@ const handleDelete = async (req, info, conf, sq) => {
     }))
 }
 
+// Re-encrypt legacy SJCL payloads (no prefix) into the v2 WebCrypto format.
+// Runs opportunistically on authenticated KV reads; per-field errors are
+// skipped so a bad entry never blocks the request.
+const migrateConfig = async (conf) => {
+    let changed = false
+    for (const id in conf.ACCOUNT) {
+        const account = conf.ACCOUNT[id]
+        try {
+            if (account.PASSWORD && !account.PASSWORD.startsWith('v2:')) {
+                account.PASSWORD = await encry(await decry(account.PASSWORD))
+                changed = true
+            }
+            if (account.TOTP && account.TOTP_SERCET && !account.TOTP_SERCET.startsWith('v2:')) {
+                account.TOTP_SERCET = await encry(await decry(account.TOTP_SERCET))
+                changed = true
+            }
+        } catch (p) { }
+    }
+    if (changed) {
+        await KV.put(PASSLESS_CONFIG_KEY, JSON.stringify(conf))
+    }
+}
+
 const handle = async (req) => {
     const urlStr = req.url
     const urlObj = new URL(urlStr)
@@ -217,6 +245,7 @@ const handle = async (req) => {
     let conf = {}
     try {
         conf = await loadConfig()
+        await migrateConfig(conf)
     } catch (p) {
         return new Response('没有绑定KV！')
     }
