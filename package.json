@@ -9,8 +9,8 @@
   },
   "devDependencies": {
     "html-loader": "^2.1.2",
-    "webpack": "^5.113.0",
-    "webpack-cli": "^7.0.3"
+    "webpack": "^5.107.2",
+    "webpack-cli": "^7.3.1"
   },
   "scripts": {
     "build:js": "webpack -c ./webpack.worker.js"
