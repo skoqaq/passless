@@ -4,13 +4,13 @@
   "description": "无服务器实现类似于Bitwarden的云端密码托管",
   "main": "./dist/index.worker.js",
   "dependencies": {
-    "jssha": "^3.2.0",
+    "jssha": "^3.3.1",
     "sjcl": "^1.0.9"
   },
   "devDependencies": {
     "html-loader": "^2.1.2",
-    "webpack": "^5.106.2",
-    "webpack-cli": "^7.0.2"
+    "webpack": "^5.107.2",
+    "webpack-cli": "^7.3.1"
   },
   "scripts": {
     "build:js": "webpack -c ./webpack.worker.js"

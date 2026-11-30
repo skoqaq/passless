@@ -1,11 +1,16 @@
-<div class="card-item">
-    <div onclick="showAddModal()" class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5 overflow-hidden cursor-pointer border-2 border-dashed border-gray-200 hover:border-gray-300 h-full flex items-center justify-center min-h-[160px]">
-        <div class="text-center">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-10 h-10 mx-auto text-gray-300 mb-2">
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-            <p class="text-sm font-medium text-gray-400">添加新账户</p>
+<div class="add-card-shell card-item">
+    <button type="button" class="add-card" onclick="showAddModal()">
+        <div class="add-card-inner">
+            <div class="add-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14"></path>
+                    <path d="M5 12h14"></path>
+                </svg>
+            </div>
+            <div>
+                <p class="add-card-title">新增账户</p>
+                <p class="add-card-text">录入新的密码条目，或补充带 TOTP 的双重验证账户。</p>
+            </div>
         </div>
-    </div>
+    </button>
 </div>
