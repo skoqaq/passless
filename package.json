@@ -17,7 +17,7 @@
   },
   "overrides": {
     "ansi-regex": "^5.0.1",
-    "terser": "^4.8.1"
+    "terser": "^4.8.2"
   },
   "author": "ChenYFan",
   "license": "ISC"
