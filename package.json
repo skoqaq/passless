@@ -4,7 +4,7 @@
   "description": "无服务器实现类似于Bitwarden的云端密码托管",
   "main": "./dist/index.worker.js",
   "dependencies": {
-    "jssha": "^3.3.1",
+    "jssha": "^3.3.3",
     "sjcl": "^1.0.9"
   },
   "devDependencies": {
