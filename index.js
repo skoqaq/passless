@@ -46,8 +46,9 @@ const loadConfig = async () => {
     let conf = {}
     try {
         conf = await KV.get(PASSLESS_CONFIG_KEY, { type: "json" })
-        if (conf === null) {
-            await KV.put(PASSLESS_CONFIG_KEY, JSON.stringify(defaultconfig))
+        if (conf === null || typeof conf !== 'object') {
+            conf = { ...defaultconfig, ACCOUNT: { ...(defaultconfig.ACCOUNT || {}) } }
+            await KV.put(PASSLESS_CONFIG_KEY, JSON.stringify(conf))
         }
         for (const key in defaultconfig) {
             if (!conf[key]) {
@@ -56,7 +57,8 @@ const loadConfig = async () => {
         }
     } catch (p1) {
         try {
-            await KV.put(PASSLESS_CONFIG_KEY, JSON.stringify(defaultconfig))
+            conf = { ...defaultconfig, ACCOUNT: { ...(defaultconfig.ACCOUNT || {}) } }
+            await KV.put(PASSLESS_CONFIG_KEY, JSON.stringify(conf))
         } catch (p2) {
             throw new Error('KV_NOT_BOUND')
         }
@@ -64,17 +66,25 @@ const loadConfig = async () => {
     return conf
 }
 
+const escapeHtml = (value) => String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+
 const renderDashboard = (conf) => {
-    return dash.replace(/::COLOR::/g, conf.COLOR).replace(/::BODY::/g, () => {
+    const safeColor = escapeHtml(conf.COLOR)
+    return dash.replace(/::COLOR::/g, safeColor).replace(/::BODY::/g, () => {
         let body = ""
         for (const id in conf.ACCOUNT) {
-            body += card.replace(/::ID::/g, id)
-                .replace(/::USERNAME::/g, conf.ACCOUNT[id].USERNAME)
-                .replace(/::NAME::/g, conf.ACCOUNT[id].NAME)
+            body += card.replace(/::ID::/g, escapeHtml(id))
+                .replace(/::USERNAME::/g, escapeHtml(conf.ACCOUNT[id].USERNAME))
+                .replace(/::NAME::/g, escapeHtml(conf.ACCOUNT[id].NAME))
                 .replace(/::TOTPSTYLE::/g, conf.ACCOUNT[id].TOTP ? "" : 'style="display:none"')
-                .replace(/::COLOR::/g, conf.COLOR)
+                .replace(/::COLOR::/g, safeColor)
         }
-        body += add.replace(/::COLOR::/g, conf.COLOR)
+        body += add.replace(/::COLOR::/g, safeColor)
         return body
     })
 }
