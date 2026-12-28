@@ -9,7 +9,7 @@
   },
   "devDependencies": {
     "html-loader": "^5.1.0",
-    "webpack": "^5.114.0",
+    "webpack": "^5.114.4",
     "webpack-cli": "^7.3.3"
   },
   "scripts": {
